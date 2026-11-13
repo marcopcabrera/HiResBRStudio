@@ -1,0 +1,33 @@
+# Carpetas de compilación de Meson y Flatpak
+build/
+_build/
+_flatpak_out/
+.flatpak-builder/
+repo/
+*.flatpak
+
+# Archivos compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Imágenes ISO y carpetas de prueba de discos (pesadas)
+*.iso
+bd_album_out/
+dvd_album_out/
+dvd_test_out/
+BD_DISC/
+DVD_DISC/
+*.raw
+*.wav
+*.mpg
+*.h264
+
+# Archivos temporales del sistema y editores
+.DS_Store
+*~
+*.swp
+.vscode/
+.idea/
