@@ -1,0 +1,9 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/io.github.marcopcabrera.HiResBRStudio.desktop.in
+data/io.github.marcopcabrera.HiResBRStudio.gschema.xml
+data/io.github.marcopcabrera.HiResBRStudio.metainfo.xml.in
+src/main.py
+src/shortcuts-dialog.ui
+src/window.py
+src/window.ui
