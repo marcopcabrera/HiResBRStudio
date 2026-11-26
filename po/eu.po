@@ -1,0 +1,366 @@
+# Basque translation for Hi-Res BR Studio.
+# Copyright (C) 2026 Marco P. Cabrera
+# This file is distributed under the same license as the Hi-Res BR Studio package.
+# Gemini AI, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hires-br-studio 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/marcopcabrera/HiResBRStudio/issues\n"
+"POT-Creation-Date: 2026-03-24 12:00+0000\n"
+"PO-Revision-Date: 2026-03-24 12:00+0000\n"
+"Last-Translator: Gemini AI\n"
+"Language-Team: Basque\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# HeaderBar y Menú
+msgid "Hi-Res BR Studio"
+msgstr "Hi-Res BR Studio"
+
+msgid "24-bit Audiophile Authoring"
+msgstr "24 biteko audiofiloen egilegoa"
+
+msgid "Main Menu"
+msgstr "Menu nagusia"
+
+msgid "Preferences"
+msgstr "Hobespenak"
+
+msgid "Keyboard Shortcuts"
+msgstr "Teklatuko lasterbideak"
+
+msgid "About Hi-Res BR Studio"
+msgstr "Hi-Res BR Studio-ri buruz"
+
+msgid "Create Blu-ray"
+msgstr "Sortu Blu-ray"
+
+msgid "Create DVD"
+msgstr "Sortu DVD"
+
+# Columna 1: Audio
+msgid "1. Audio Files"
+msgstr "1. Audio-fitxategiak"
+
+msgid "Supported formats: FLAC, WAV, ALAC, DSD (24-bit)"
+msgstr "Onartutako formatuak: FLAC, WAV, ALAC, DSD (24-bit)"
+
+msgid "Tracks to include"
+msgstr "Sartzeko pistak"
+
+msgid "Clear tracklist"
+msgstr "Garbitu zerrenda"
+
+msgid "No audio tracks"
+msgstr "Ez dago audio-pistarik"
+
+msgid "Drag files or folders here, or use '+'"
+msgstr "Arrastatu fitxategiak edo karpetak hona, edo erabili «+»"
+
+msgid ""
+"24-bit audio recommended • 16-bit tracks will be padded to 24-bit with no "
+"quality increase"
+msgstr ""
+"24 biteko audioa gomendatzen da • 16 biteko pistak 24 bitera egokituko dira "
+"kalitate-irabazirik gabe"
+
+# Columna 2: Portada
+msgid "2. Cover Image"
+msgstr "2. Azalaren irudia"
+
+msgid "Recommended 1920×1080 px (16:9)"
+msgstr "Gomendatua 1920×1080 px (16:9)"
+
+msgid "Recommended 1024×576 px (16:9)"
+msgstr "Gomendatua 1024×576 px (16:9)"
+
+msgid "Recommended 854×480 px (16:9)"
+msgstr "Gomendatua 854×480 px (16:9)"
+
+msgid "Select cover art"
+msgstr "Hautatu azala"
+
+msgid "Browse…"
+msgstr "Arakatu…"
+
+msgid "Not selected"
+msgstr "Hautatu gabe"
+
+msgid "No cover selected"
+msgstr "Azalik hautatu gabe"
+
+msgid "Drag an image (PNG, JPG, WEBP)"
+msgstr "Arrastatu irudi bat (PNG, JPG, WEBP)"
+
+msgid "Remove cover"
+msgstr "Kendu azala"
+
+# Columna 3: Ajustes
+msgid "3. Disc and Audio Settings"
+msgstr "3. Diskoaren eta audioaren ezarpenak"
+
+msgid "Pure 24-bit LPCM output • Bit-exact verification"
+msgstr "24 biteko LPCM irteera hutsa • Bit-exact egiaztapena"
+
+msgid "Disc type"
+msgstr "Disko mota"
+
+msgid "TV Standard"
+msgstr "TB estandarra"
+
+msgid "PAL (25 fps) or NTSC (29.97 fps)"
+msgstr "PAL (25 fps) edo NTSC (29.97 fps)"
+
+msgid "Audio Format"
+msgstr "Audio formatua"
+
+msgid "LPCM • Uncompressed 24-bit"
+msgstr "LPCM • Konprimitu gabeko 24 bit"
+
+msgid "Disc space"
+msgstr "Disko-lekua"
+
+msgid "Normalize loudness"
+msgstr "Bolumena berdindu"
+
+msgid "Prevent volume jumps (EBU R128)"
+msgstr "Bolumen-aldaketa bortitzak saihesten ditu (EBU R128)"
+
+msgid "Output Format"
+msgstr "Irteera-formatua"
+
+msgid "Destination Location"
+msgstr "Helburuko kokapena"
+
+# Notificaciones y Avisos Toast
+msgid "No compatible audio tracks found."
+msgstr "Ez da audio-pista bateragarririk aurkitu."
+
+msgid "Invalid format for cover (use PNG, JPG, or WEBP)."
+msgstr "Azalaren formatu baliogabea (erabili PNG, JPG edo WEBP)."
+
+msgid "Tracklist cleared"
+msgstr "Pisten zerrenda garbitu da"
+
+msgid "Undo"
+msgstr "Desegin"
+
+msgid "Add at least one audio track."
+msgstr "Gehitu gutxienez audio-pista bat."
+
+msgid "Operation cancelled. Temporary files removed."
+msgstr ""
+"Eragiketa bertan behera utzi da. Aldi baterako fitxategiak ezabatu dira."
+
+# Diálogos del Sistema
+msgid "Destination already exists"
+msgstr "Helburua lehendik badago"
+
+msgid ""
+"An ISO file or folder already exists at:\n"
+"{}\n"
+"\n"
+"Do you want to replace it?"
+msgstr ""
+"Lehendik badago ISO fitxategi edo karpeta bat hemen:\n"
+"{}\n"
+"\n"
+"Ordezkatu nahi duzu?"
+
+msgid "Cancel"
+msgstr "Utzi"
+
+msgid "Replace"
+msgstr "Ordezkatu"
+
+msgid "Required tools not found"
+msgstr "Beharrezko tresnak ez dira aurkitu"
+
+msgid "Insufficient disk space"
+msgstr "Ez dago nahikoa disko-lekurik"
+
+msgid "Understood"
+msgstr "Ulertuta"
+
+# Atajos de Teclado
+msgid "General"
+msgstr "Orokorra"
+
+msgid "Open Preferences"
+msgstr "Ireki Hobespenak"
+
+msgid "Close window / Quit"
+msgstr "Itxi leihoa / Irten"
+
+msgid "Audio Files and Tracks"
+msgstr "Audio-fitxategiak eta pistak"
+
+msgid "Add audio tracks"
+msgstr "Gehitu audio-pistak"
+
+msgid "Select cover image"
+msgstr "Hautatu azalaren irudia"
+
+msgid "Choose destination folder"
+msgstr "Aukeratu helburuko karpeta"
+
+msgid "Disc Creation"
+msgstr "Diskoaren sorkuntza"
+
+msgid "Create Blu-ray / DVD"
+msgstr "Sortu Blu-ray / DVD"
+
+# Hobespenak eta Honi buruz
+msgid "System Default"
+msgstr "Sistemaren lehenetsia"
+
+msgid "Storage & Temporary Files"
+msgstr "Biltegiratzea eta aldi baterako fitxategiak"
+
+msgid "Disk space used during master preparation"
+msgstr "Masterra prestatzean erabilitako disko-lekua"
+
+msgid "Temporary working folder"
+msgstr "Aldi baterako lan-karpeta"
+
+msgid "Default (~/.cache/hires-br-studio)"
+msgstr "Lehenetsia (~/.cache/hires-br-studio)"
+
+msgid "Reset to default folder (~/.cache)"
+msgstr "Berrezarri karpeta lehenetsira (~/.cache)"
+
+msgid "Change…"
+msgstr "Aldatu…"
+
+msgid "Automatic cleanup"
+msgstr "Garbiketa automatikoa"
+
+msgid "Delete temporary files on successful completion"
+msgstr "Ezabatu aldi baterako fitxategiak arrakastaz amaitzean"
+
+msgid "Notifications"
+msgstr "Jakinarazpenak"
+
+msgid "Notify on completion"
+msgstr "Jakinarazi amaitzean"
+
+msgid "Send a desktop notification when disc or ISO completes"
+msgstr "Bidali mahaigaineko jakinarazpena diskoa edo ISOa amaitzean"
+
+msgid "Language"
+msgstr "Hizkuntza"
+
+msgid "Application language"
+msgstr "Aplikazioaren hizkuntza"
+
+msgid "Restart the application to apply the change"
+msgstr "Berrabiarazi aplikazioa aldaketa aplikatzeko"
+
+msgid "Audio"
+msgstr "Audioa"
+
+msgid "EBU R128 Normalization"
+msgstr "EBU R128 Normalizazioa"
+
+msgid "Perceptual adjustment when 'Normalize loudness' is enabled"
+msgstr "Pertzepzio-doikuntza «Bolumena berdindu» gaituta dagoenean"
+
+msgid "Target Level (Target LUFS)"
+msgstr "Helburu-maila (Target LUFS)"
+
+msgid "-23 LUFS (EBU R128 Standard / Film & TV)"
+msgstr "-23 LUFS (EBU R128 Estandarra / Zinema eta TB)"
+
+msgid "-18 LUFS (Audiophile / High Dynamic Range)"
+msgstr "-18 LUFS (Audiofiloa / Dinamika handikoa)"
+
+msgid "-14 LUFS (Commercial / Streaming)"
+msgstr "-14 LUFS (Komertziala / Streaming)"
+
+msgid "Processor Performance"
+msgstr "Prozesadorearen errendimendua"
+
+msgid "Concurrent CPU threads"
+msgstr "Aldi bereko CPU hariak"
+
+msgid "Automatic (All cores)"
+msgstr "Automatikoa (Nukleo guztiak)"
+
+msgid "2 threads (Quiet / Lower heat)"
+msgstr "2 hari (Isila / Bero gutxiago)"
+
+msgid "4 threads (Balanced)"
+msgstr "4 hari (Orekatua)"
+
+msgid "8 threads (High performance)"
+msgstr "8 hari (Errendimendu handia)"
+
+msgid "Discs"
+msgstr "Diskoak"
+
+msgid "Default Settings on Startup"
+msgstr "Hasierako ezarpen lehenetsiak"
+
+msgid "Preselected options each time you open the application"
+msgstr "Aplikazioa irekitzen duzun bakoitzean aurrez hautatutako aukerak"
+
+msgid "Default disc type"
+msgstr "Ohiko disko mota"
+
+msgid "Default output format"
+msgstr "Ohiko irteera-formatua"
+
+msgid "ISO Image (.iso)"
+msgstr "ISO irudia (.iso)"
+
+msgid "Folder (BDMV / VIDEO_TS)"
+msgstr "Karpeta (BDMV / VIDEO_TS)"
+
+msgid "Default TV standard (DVD)"
+msgstr "TB estandar lehenetsia (DVD)"
+
+msgid "PAL (Europe / 25 fps)"
+msgstr "PAL (Europa / 25 fps)"
+
+msgid "NTSC (Americas / Japan)"
+msgstr "NTSC (Amerika / Japonia)"
+
+msgid "Project Direction & Integration"
+msgstr "Proiektuaren zuzendaritza eta integrazioa"
+
+msgid "UX/UI Design"
+msgstr "UX/UI diseinua"
+
+msgid "English & Spanish"
+msgstr "Ingelesa eta gaztelania"
+
+msgid "Portuguese - Portugal & Brazil"
+msgstr "Portugesa - Portugal eta Brasil"
+
+msgid "Free Projects and Multimedia Engines"
+msgstr "Proiektu eta multimedia motor libreak"
+
+msgid "The FFmpeg Project"
+msgstr "FFmpeg proiektua"
+
+msgid "The tsMuxeR Community"
+msgstr "tsMuxeR komunitatea"
+
+msgid "The dvdauthor Team"
+msgstr "dvdauthor taldea"
+
+msgid "The SoX Project"
+msgstr "SoX proiektua"
+
+msgid "mkisofs / genisoimage tools"
+msgstr "mkisofs / genisoimage tresnak"
+
+msgid "Technical Assistance"
+msgstr "Laguntza teknikoa"
+
+msgid "Gemini (AI Code Engine)"
+msgstr "Gemini (AA kode-motorra)"

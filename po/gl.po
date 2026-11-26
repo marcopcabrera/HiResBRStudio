@@ -1,0 +1,346 @@
+# Galician translation for Hi-Res BR Studio.
+# Copyright (C) 2026 Marco P. Cabrera
+# This file is distributed under the same license as the Hi-Res BR Studio package.
+# Gemini AI, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hires-br-studio 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/marcopcabrera/HiResBRStudio/issues\n"
+"POT-Creation-Date: 2026-03-24 12:00+0000\n"
+"PO-Revision-Date: 2026-03-24 12:00+0000\n"
+"Last-Translator: Gemini AI\n"
+"Language-Team: Galician\n"
+"Language: gl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Hi-Res BR Studio"
+msgstr "Hi-Res BR Studio"
+
+msgid "24-bit Audiophile Authoring"
+msgstr "Autoría Audiófila 24-bit"
+
+msgid "Main Menu"
+msgstr "Menú principal"
+
+msgid "Preferences"
+msgstr "Preferencias"
+
+msgid "Keyboard Shortcuts"
+msgstr "Atallos de teclado"
+
+msgid "About Hi-Res BR Studio"
+msgstr "Sobre Hi-Res BR Studio"
+
+msgid "Create Blu-ray"
+msgstr "Crear Blu-ray"
+
+msgid "Create DVD"
+msgstr "Crear DVD"
+
+msgid "1. Audio Files"
+msgstr "1. Ficheiros de audio"
+
+msgid "Supported formats: FLAC, WAV, ALAC, DSD (24-bit)"
+msgstr "Formatos admitidos: FLAC, WAV, ALAC, DSD (24-bit)"
+
+msgid "Tracks to include"
+msgstr "Pistas a incluír"
+
+msgid "Clear tracklist"
+msgstr "Limpar lista"
+
+msgid "No audio tracks"
+msgstr "Non hai pistas de audio"
+
+msgid "Drag files or folders here, or use '+'"
+msgstr "Arrastra ficheiros ou carpetas aquí, ou usa '+'"
+
+msgid "24-bit audio recommended • 16-bit tracks will be padded to 24-bit with no quality increase"
+msgstr "Audio 24-bit recomendado • Pistas de 16-bit adaptaranse a 24-bit sen aumento de calidade"
+
+msgid "2. Cover Image"
+msgstr "2. Imaxe de portada"
+
+msgid "Recommended 1920×1080 px (16:9)"
+msgstr "Recomendado 1920×1080 px (16:9)"
+
+msgid "Recommended 1024×576 px (16:9)"
+msgstr "Recomendado 1024×576 px (16:9)"
+
+msgid "Recommended 854×480 px (16:9)"
+msgstr "Recomendado 854×480 px (16:9)"
+
+msgid "Select cover art"
+msgstr "Seleccionar portada"
+
+msgid "Browse…"
+msgstr "Examinar…"
+
+msgid "Not selected"
+msgstr "Non seleccionada"
+
+msgid "No cover selected"
+msgstr "Sen portada seleccionada"
+
+msgid "Drag an image (PNG, JPG, WEBP)"
+msgstr "Arrastra unha imaxe (PNG, JPG, WEBP)"
+
+msgid "Remove cover"
+msgstr "Quitar portada"
+
+msgid "3. Disc and Audio Settings"
+msgstr "3. Axustes de disco e audio"
+
+msgid "Pure 24-bit LPCM output • Bit-exact verification"
+msgstr "Saída pura LPCM 24-bit • Verificación bit-exact"
+
+msgid "Disc type"
+msgstr "Tipo de disco"
+
+msgid "TV Standard"
+msgstr "Norma de TV"
+
+msgid "PAL (25 fps) or NTSC (29.97 fps)"
+msgstr "PAL (25 fps) ou NTSC (29.97 fps)"
+
+msgid "Audio Format"
+msgstr "Formato de audio"
+
+msgid "LPCM • Uncompressed 24-bit"
+msgstr "LPCM • 24-bit sen compresión"
+
+msgid "Disc space"
+msgstr "Espazo no disco"
+
+msgid "Normalize loudness"
+msgstr "Igualar volume"
+
+msgid "Prevent volume jumps (EBU R128)"
+msgstr "Evita cambios bruscos (EBU R128)"
+
+msgid "Output Format"
+msgstr "Formato de saída"
+
+msgid "Destination Location"
+msgstr "Localización de destino"
+
+msgid "No compatible audio tracks found."
+msgstr "Non se atoparon pistas de audio compatibles."
+
+msgid "Invalid format for cover (use PNG, JPG, or WEBP)."
+msgstr "Formato non válido para a portada (usa PNG, JPG ou WEBP)."
+
+msgid "Tracklist cleared"
+msgstr "Lista de pistas baleirada"
+
+msgid "Undo"
+msgstr "Desfacer"
+
+msgid "Add at least one audio track."
+msgstr "Engade polo menos unha pista de audio."
+
+msgid "Operation cancelled. Temporary files removed."
+msgstr "Operación cancelada. Ficheiros temporais eliminados."
+
+msgid "Destination already exists"
+msgstr "O destino xa existe"
+
+msgid "An ISO file or folder already exists at:\n{}\n\nDo you want to replace it?"
+msgstr "Xa existe un ficheiro ISO ou carpeta en:\n{}\n\nQueres substituílo?"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Replace"
+msgstr "Substituír"
+
+msgid "Required tools not found"
+msgstr "Ferramentas necesarias non atopadas"
+
+msgid "Insufficient disk space"
+msgstr "Espazo insuficiente en disco"
+
+msgid "Understood"
+msgstr "Entendido"
+
+msgid "General"
+msgstr "Xeral"
+
+msgid "Open Preferences"
+msgstr "Abrir Preferencias"
+
+msgid "Close window / Quit"
+msgstr "Pechar xanela / Saír"
+
+msgid "Audio Files and Tracks"
+msgstr "Ficheiros de audio e pistas"
+
+msgid "Add audio tracks"
+msgstr "Engadir pistas de audio"
+
+msgid "Select cover image"
+msgstr "Seleccionar imaxe de portada"
+
+msgid "Choose destination folder"
+msgstr "Elixir carpeta de destino"
+
+msgid "Disc Creation"
+msgstr "Creación de disco"
+
+msgid "Create Blu-ray / DVD"
+msgstr "Crear Blu-ray / DVD"
+
+# Preferencias e Sobre
+msgid "System Default"
+msgstr "Predeterminado do sistema"
+
+msgid "Storage & Temporary Files"
+msgstr "Almacenamento e ficheiros temporais"
+
+msgid "Disk space used during master preparation"
+msgstr "Espazo en disco empregado durante a preparación do máster"
+
+msgid "Temporary working folder"
+msgstr "Cartafol de traballo temporal"
+
+msgid "Default (~/.cache/hires-br-studio)"
+msgstr "Predeterminado (~/.cache/hires-br-studio)"
+
+msgid "Reset to default folder (~/.cache)"
+msgstr "Restablecer ao cartafol predeterminado (~/.cache)"
+
+msgid "Change…"
+msgstr "Cambiar…"
+
+msgid "Automatic cleanup"
+msgstr "Limpeza automática"
+
+msgid "Delete temporary files on successful completion"
+msgstr "Eliminar ficheiros temporais ao rematar con éxito"
+
+msgid "Notifications"
+msgstr "Notificacións"
+
+msgid "Notify on completion"
+msgstr "Notificar ao rematar"
+
+msgid "Send a desktop notification when disc or ISO completes"
+msgstr "Emitir unha notificación de escritorio ao completar o disco ou ISO"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Application language"
+msgstr "Idioma da aplicación"
+
+msgid "Restart the application to apply the change"
+msgstr "Reinicia a aplicación para aplicar o cambio"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "EBU R128 Normalization"
+msgstr "Normalización EBU R128"
+
+msgid "Perceptual adjustment when 'Normalize loudness' is enabled"
+msgstr "Axuste perceptual cando «Igualar volume» está activado"
+
+msgid "Target Level (Target LUFS)"
+msgstr "Nivel obxectivo (Target LUFS)"
+
+msgid "-23 LUFS (EBU R128 Standard / Film & TV)"
+msgstr "-23 LUFS (Estándar EBU R128 / Cine e TV)"
+
+msgid "-18 LUFS (Audiophile / High Dynamic Range)"
+msgstr "-18 LUFS (Audiófilo / Alta Dinámica)"
+
+msgid "-14 LUFS (Commercial / Streaming)"
+msgstr "-14 LUFS (Comercial / Streaming)"
+
+msgid "Processor Performance"
+msgstr "Rendemento do procesador"
+
+msgid "Concurrent CPU threads"
+msgstr "Fíos de CPU concorrentes"
+
+msgid "Automatic (All cores)"
+msgstr "Automático (Todos os núcleos)"
+
+msgid "2 threads (Quiet / Lower heat)"
+msgstr "2 fíos (Silencioso / Menos calor)"
+
+msgid "4 threads (Balanced)"
+msgstr "4 fíos (Equilibrado)"
+
+msgid "8 threads (High performance)"
+msgstr "8 fíos (Rendemento alto)"
+
+msgid "Discs"
+msgstr "Discos"
+
+msgid "Default Settings on Startup"
+msgstr "Valores predeterminados ao iniciar"
+
+msgid "Preselected options each time you open the application"
+msgstr "Opcións preseleccionadas cada vez que abres a aplicación"
+
+msgid "Default disc type"
+msgstr "Tipo de disco habitual"
+
+msgid "Default output format"
+msgstr "Formato de saída habitual"
+
+msgid "ISO Image (.iso)"
+msgstr "Imaxe ISO (.iso)"
+
+msgid "Folder (BDMV / VIDEO_TS)"
+msgstr "Cartafol (BDMV / VIDEO_TS)"
+
+msgid "Default TV standard (DVD)"
+msgstr "Norma de TV predeterminada (DVD)"
+
+msgid "PAL (Europe / 25 fps)"
+msgstr "PAL (Europa / 25 fps)"
+
+msgid "NTSC (Americas / Japan)"
+msgstr "NTSC (América / Xapón)"
+
+msgid "Project Direction & Integration"
+msgstr "Dirección de proxecto e integración"
+
+msgid "UX/UI Design"
+msgstr "Deseño UX/UI"
+
+msgid "English & Spanish"
+msgstr "Inglés e español"
+
+msgid "Portuguese - Portugal & Brazil"
+msgstr "Portugués - Portugal e Brasil"
+
+msgid "Free Projects and Multimedia Engines"
+msgstr "Proxectos e motores multimedia libres"
+
+msgid "The FFmpeg Project"
+msgstr "O proxecto FFmpeg"
+
+msgid "The tsMuxeR Community"
+msgstr "A comunidade de tsMuxeR"
+
+msgid "The dvdauthor Team"
+msgstr "O equipo de dvdauthor"
+
+msgid "The SoX Project"
+msgstr "O proxecto SoX"
+
+msgid "mkisofs / genisoimage tools"
+msgstr "Ferramentas mkisofs / genisoimage"
+
+msgid "Technical Assistance"
+msgstr "Asistencia técnica"
+
+msgid "Gemini (AI Code Engine)"
+msgstr "Gemini (Motor de código IA)"
