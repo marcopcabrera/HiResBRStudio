@@ -1,0 +1,363 @@
+# Chinese (Simplified) translation for Hi-Res BR Studio.
+# Copyright (C) 2026 Marco P. Cabrera
+# This file is distributed under the same license as the Hi-Res BR Studio package.
+# Gemini AI, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hires-br-studio 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/marcopcabrera/HiResBRStudio/issues\n"
+"POT-Creation-Date: 2026-03-24 12:00+0000\n"
+"PO-Revision-Date: 2026-03-24 12:00+0000\n"
+"Last-Translator: Gemini AI\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# HeaderBar y Menú
+msgid "Hi-Res BR Studio"
+msgstr "Hi-Res BR Studio"
+
+msgid "24-bit Audiophile Authoring"
+msgstr "24位 发烧级音频母带制作"
+
+msgid "Main Menu"
+msgstr "主菜单"
+
+msgid "Preferences"
+msgstr "首选项"
+
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+msgid "About Hi-Res BR Studio"
+msgstr "关于 Hi-Res BR Studio"
+
+msgid "Create Blu-ray"
+msgstr "制作 Blu-ray"
+
+msgid "Create DVD"
+msgstr "制作 DVD"
+
+# Columna 1: Audio
+msgid "1. Audio Files"
+msgstr "1. 音频文件"
+
+msgid "Supported formats: FLAC, WAV, ALAC, DSD (24-bit)"
+msgstr "支持的格式：FLAC, WAV, ALAC, DSD (24位)"
+
+msgid "Tracks to include"
+msgstr "要包含的曲目"
+
+msgid "Clear tracklist"
+msgstr "清空曲目列表"
+
+msgid "No audio tracks"
+msgstr "没有音频轨道"
+
+msgid "Drag files or folders here, or use '+'"
+msgstr "拖放文件或文件夹至此，或点击“+”"
+
+msgid ""
+"24-bit audio recommended • 16-bit tracks will be padded to 24-bit with no "
+"quality increase"
+msgstr "推荐24位音频 • 16位音频将扩充至24位，但不会提升原始音质"
+
+# Columna 2: Portada
+msgid "2. Cover Image"
+msgstr "2. 封面图片"
+
+msgid "Recommended 1920×1080 px (16:9)"
+msgstr "推荐 1920×1080 像素 (16:9)"
+
+msgid "Recommended 1024×576 px (16:9)"
+msgstr "推荐 1024×576 像素 (16:9)"
+
+msgid "Recommended 854×480 px (16:9)"
+msgstr "推荐 854×480 像素 (16:9)"
+
+msgid "Select cover art"
+msgstr "选择封面"
+
+msgid "Browse…"
+msgstr "浏览…"
+
+msgid "Not selected"
+msgstr "未选择"
+
+msgid "No cover selected"
+msgstr "未选择封面"
+
+msgid "Drag an image (PNG, JPG, WEBP)"
+msgstr "拖放图片至此 (PNG, JPG, WEBP)"
+
+msgid "Remove cover"
+msgstr "移除封面"
+
+# Columna 3: Ajustes
+msgid "3. Disc and Audio Settings"
+msgstr "3. 光盘与音频设置"
+
+msgid "Pure 24-bit LPCM output • Bit-exact verification"
+msgstr "纯净24位LPCM输出 • 位完美验证"
+
+msgid "Disc type"
+msgstr "光盘类型"
+
+msgid "TV Standard"
+msgstr "电视制式"
+
+msgid "PAL (25 fps) or NTSC (29.97 fps)"
+msgstr "PAL (25 fps) 或 NTSC (29.97 fps)"
+
+msgid "Audio Format"
+msgstr "音频格式"
+
+msgid "LPCM • Uncompressed 24-bit"
+msgstr "LPCM • 无损未压缩 24位"
+
+msgid "Disc space"
+msgstr "光盘空间"
+
+msgid "Normalize loudness"
+msgstr "响度标准化"
+
+msgid "Prevent volume jumps (EBU R128)"
+msgstr "防止音量突变 (EBU R128)"
+
+msgid "Output Format"
+msgstr "输出格式"
+
+msgid "Destination Location"
+msgstr "目标位置"
+
+# Notificaciones y Avisos Toast
+msgid "No compatible audio tracks found."
+msgstr "未找到兼容的音频轨道。"
+
+msgid "Invalid format for cover (use PNG, JPG, or WEBP)."
+msgstr "不支持的封面格式 (请使用 PNG、JPG 或 WEBP)。"
+
+msgid "Tracklist cleared"
+msgstr "曲目列表已清空"
+
+msgid "Undo"
+msgstr "撤销"
+
+msgid "Add at least one audio track."
+msgstr "请至少添加一个音频轨道。"
+
+msgid "Operation cancelled. Temporary files removed."
+msgstr "操作已取消。已清理临时文件。"
+
+# Diálogos del Sistema
+msgid "Destination already exists"
+msgstr "目标位置已存在同名文件"
+
+msgid ""
+"An ISO file or folder already exists at:\n"
+"{}\n"
+"\n"
+"Do you want to replace it?"
+msgstr ""
+"以下路径已存在 ISO 文件或文件夹：\n"
+"{}\n"
+"\n"
+"是否要替换？"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Replace"
+msgstr "替换"
+
+msgid "Required tools not found"
+msgstr "未找到所需工具"
+
+msgid "Insufficient disk space"
+msgstr "磁盘空间不足"
+
+msgid "Understood"
+msgstr "知道了"
+
+# Atajos de Teclado
+msgid "General"
+msgstr "常规"
+
+msgid "Open Preferences"
+msgstr "打开首选项"
+
+msgid "Close window / Quit"
+msgstr "关闭窗口 / 退出"
+
+msgid "Audio Files and Tracks"
+msgstr "音频文件与曲目"
+
+msgid "Add audio tracks"
+msgstr "添加音频曲目"
+
+msgid "Select cover image"
+msgstr "选择封面图片"
+
+msgid "Choose destination folder"
+msgstr "选择目标文件夹"
+
+msgid "Disc Creation"
+msgstr "光盘制作"
+
+msgid "Create Blu-ray / DVD"
+msgstr "制作 Blu-ray / DVD"
+
+# 首选项与关于
+msgid "System Default"
+msgstr "系统默认"
+
+msgid "Storage & Temporary Files"
+msgstr "存储与临时文件"
+
+msgid "Disk space used during master preparation"
+msgstr "准备母带时使用的磁盘空间"
+
+msgid "Temporary working folder"
+msgstr "临时工作文件夹"
+
+msgid "Default (~/.cache/hires-br-studio)"
+msgstr "默认 (~/.cache/hires-br-studio)"
+
+msgid "Reset to default folder (~/.cache)"
+msgstr "重置为默认文件夹 (~/.cache)"
+
+msgid "Change…"
+msgstr "更改…"
+
+msgid "Automatic cleanup"
+msgstr "自动清理"
+
+msgid "Delete temporary files on successful completion"
+msgstr "成功完成后删除临时文件"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Notify on completion"
+msgstr "完成时通知"
+
+msgid "Send a desktop notification when disc or ISO completes"
+msgstr "在光盘或 ISO 制作完成时发送桌面通知"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Application language"
+msgstr "应用程序语言"
+
+msgid "Restart the application to apply the change"
+msgstr "重启应用程序以应用更改"
+
+msgid "Audio"
+msgstr "音频"
+
+msgid "EBU R128 Normalization"
+msgstr "EBU R128 响度标准化"
+
+msgid "Perceptual adjustment when 'Normalize loudness' is enabled"
+msgstr "开启“响度标准化”时的听感音量调整"
+
+msgid "Target Level (Target LUFS)"
+msgstr "目标响度 (Target LUFS)"
+
+msgid "-23 LUFS (EBU R128 Standard / Film & TV)"
+msgstr "-23 LUFS (EBU R128 标准 / 影视)"
+
+msgid "-18 LUFS (Audiophile / High Dynamic Range)"
+msgstr "-18 LUFS (发烧级 / 高动态范围)"
+
+msgid "-14 LUFS (Commercial / Streaming)"
+msgstr "-14 LUFS (商业发行 / 流媒体)"
+
+msgid "Processor Performance"
+msgstr "处理器性能"
+
+msgid "Concurrent CPU threads"
+msgstr "并发 CPU 线程数"
+
+msgid "Automatic (All cores)"
+msgstr "自动 (所有核心)"
+
+msgid "2 threads (Quiet / Lower heat)"
+msgstr "2 线程 (静音 / 低发热)"
+
+msgid "4 threads (Balanced)"
+msgstr "4 线程 (均衡)"
+
+msgid "8 threads (High performance)"
+msgstr "8 线程 (高性能)"
+
+msgid "Discs"
+msgstr "光盘"
+
+msgid "Default Settings on Startup"
+msgstr "启动时的默认设置"
+
+msgid "Preselected options each time you open the application"
+msgstr "每次打开应用时预设的选项"
+
+msgid "Default disc type"
+msgstr "默认光盘类型"
+
+msgid "Default output format"
+msgstr "默认输出格式"
+
+msgid "ISO Image (.iso)"
+msgstr "ISO 镜像 (.iso)"
+
+msgid "Folder (BDMV / VIDEO_TS)"
+msgstr "文件夹 (BDMV / VIDEO_TS)"
+
+msgid "Default TV standard (DVD)"
+msgstr "默认电视制式 (DVD)"
+
+msgid "PAL (Europe / 25 fps)"
+msgstr "PAL (欧洲 / 25 fps)"
+
+msgid "NTSC (Americas / Japan)"
+msgstr "NTSC (美洲 / 日本)"
+
+msgid "Project Direction & Integration"
+msgstr "项目统筹与集成"
+
+msgid "UX/UI Design"
+msgstr "UX/UI 设计"
+
+msgid "English & Spanish"
+msgstr "英语和西班牙语"
+
+msgid "Portuguese - Portugal & Brazil"
+msgstr "葡萄牙语 (葡萄牙与巴西)"
+
+msgid "Free Projects and Multimedia Engines"
+msgstr "自由开源项目与多媒体引擎"
+
+msgid "The FFmpeg Project"
+msgstr "FFmpeg 项目"
+
+msgid "The tsMuxeR Community"
+msgstr "tsMuxeR 社区"
+
+msgid "The dvdauthor Team"
+msgstr "dvdauthor 团队"
+
+msgid "The SoX Project"
+msgstr "SoX 项目"
+
+msgid "mkisofs / genisoimage tools"
+msgstr "mkisofs / genisoimage 工具"
+
+msgid "Technical Assistance"
+msgstr "技术支持"
+
+msgid "Gemini (AI Code Engine)"
+msgstr "Gemini (AI 代码引擎)"

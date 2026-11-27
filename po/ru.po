@@ -1,0 +1,366 @@
+# Russian translation for Hi-Res BR Studio.
+# Copyright (C) 2026 Marco P. Cabrera
+# This file is distributed under the same license as the Hi-Res BR Studio package.
+# Gemini AI, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hires-br-studio 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/marcopcabrera/HiResBRStudio/issues\n"
+"POT-Creation-Date: 2026-03-24 12:00+0000\n"
+"PO-Revision-Date: 2026-03-24 12:00+0000\n"
+"Last-Translator: Gemini AI\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+# HeaderBar y Menú
+msgid "Hi-Res BR Studio"
+msgstr "Hi-Res BR Studio"
+
+msgid "24-bit Audiophile Authoring"
+msgstr "Аудиофильский 24-битный авторейтинг"
+
+msgid "Main Menu"
+msgstr "Главное меню"
+
+msgid "Preferences"
+msgstr "Настройки"
+
+msgid "Keyboard Shortcuts"
+msgstr "Комбинации клавиш"
+
+msgid "About Hi-Res BR Studio"
+msgstr "О программе Hi-Res BR Studio"
+
+msgid "Create Blu-ray"
+msgstr "Создать Blu-ray"
+
+msgid "Create DVD"
+msgstr "Создать DVD"
+
+# Columna 1: Audio
+msgid "1. Audio Files"
+msgstr "1. Аудиофайлы"
+
+msgid "Supported formats: FLAC, WAV, ALAC, DSD (24-bit)"
+msgstr "Поддерживаемые форматы: FLAC, WAV, ALAC, DSD (24-бит)"
+
+msgid "Tracks to include"
+msgstr "Треки для включения"
+
+msgid "Clear tracklist"
+msgstr "Очистить список"
+
+msgid "No audio tracks"
+msgstr "Нет аудиодорожек"
+
+msgid "Drag files or folders here, or use '+'"
+msgstr "Перетащите файлы или папки сюда или нажмите «+»"
+
+msgid ""
+"24-bit audio recommended • 16-bit tracks will be padded to 24-bit with no "
+"quality increase"
+msgstr ""
+"Рекомендуется 24-битный звук • 16-битные треки будут дополнены до 24-бит без "
+"прироста качества"
+
+# Columna 2: Portada
+msgid "2. Cover Image"
+msgstr "2. Изображение обложки"
+
+msgid "Recommended 1920×1080 px (16:9)"
+msgstr "Рекомендуется 1920×1080 px (16:9)"
+
+msgid "Recommended 1024×576 px (16:9)"
+msgstr "Рекомендуется 1024×576 px (16:9)"
+
+msgid "Recommended 854×480 px (16:9)"
+msgstr "Рекомендуется 854×480 px (16:9)"
+
+msgid "Select cover art"
+msgstr "Выбрать обложку"
+
+msgid "Browse…"
+msgstr "Обзор…"
+
+msgid "Not selected"
+msgstr "Не выбрана"
+
+msgid "No cover selected"
+msgstr "Обложка не выбрана"
+
+msgid "Drag an image (PNG, JPG, WEBP)"
+msgstr "Перетащите изображение (PNG, JPG, WEBP)"
+
+msgid "Remove cover"
+msgstr "Удалить обложку"
+
+# Columna 3: Ajustes
+msgid "3. Disc and Audio Settings"
+msgstr "3. Настройки диска и звука"
+
+msgid "Pure 24-bit LPCM output • Bit-exact verification"
+msgstr "Чистый 24-битный вывод LPCM • Побитовая проверка"
+
+msgid "Disc type"
+msgstr "Тип диска"
+
+msgid "TV Standard"
+msgstr "Стандарт ТВ"
+
+msgid "PAL (25 fps) or NTSC (29.97 fps)"
+msgstr "PAL (25 кадр/с) или NTSC (29,97 кадр/с)"
+
+msgid "Audio Format"
+msgstr "Формат аудио"
+
+msgid "LPCM • Uncompressed 24-bit"
+msgstr "LPCM • Несжатый 24-битный"
+
+msgid "Disc space"
+msgstr "Место на диске"
+
+msgid "Normalize loudness"
+msgstr "Нормализация громкости"
+
+msgid "Prevent volume jumps (EBU R128)"
+msgstr "Предотвращает скачки громкости (EBU R128)"
+
+msgid "Output Format"
+msgstr "Формат вывода"
+
+msgid "Destination Location"
+msgstr "Место назначения"
+
+# Notificaciones y Avisos Toast
+msgid "No compatible audio tracks found."
+msgstr "Совместимые аудиодорожки не найдены."
+
+msgid "Invalid format for cover (use PNG, JPG, or WEBP)."
+msgstr "Недопустимый формат обложки (используйте PNG, JPG или WEBP)."
+
+msgid "Tracklist cleared"
+msgstr "Список треков очищен"
+
+msgid "Undo"
+msgstr "Отменить"
+
+msgid "Add at least one audio track."
+msgstr "Добавьте хотя бы одну аудиодорожку."
+
+msgid "Operation cancelled. Temporary files removed."
+msgstr "Операция отменена. Временные файлы удалены."
+
+# Diálogos del Sistema
+msgid "Destination already exists"
+msgstr "Место назначения уже существует"
+
+msgid ""
+"An ISO file or folder already exists at:\n"
+"{}\n"
+"\n"
+"Do you want to replace it?"
+msgstr ""
+"Файл ISO или папка уже существует по адресу:\n"
+"{}\n"
+"\n"
+"Хотите заменить его?"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Replace"
+msgstr "Заменить"
+
+msgid "Required tools not found"
+msgstr "Необходимые инструменты не найдены"
+
+msgid "Insufficient disk space"
+msgstr "Недостаточно места на диске"
+
+msgid "Understood"
+msgstr "Понятно"
+
+# Atajos de Teclado
+msgid "General"
+msgstr "Общие"
+
+msgid "Open Preferences"
+msgstr "Открыть настройки"
+
+msgid "Close window / Quit"
+msgstr "Закрыть окно / Выйти"
+
+msgid "Audio Files and Tracks"
+msgstr "Аудиофайлы и треки"
+
+msgid "Add audio tracks"
+msgstr "Добавить аудиодорожки"
+
+msgid "Select cover image"
+msgstr "Выбрать изображение обложки"
+
+msgid "Choose destination folder"
+msgstr "Выбрать папку назначения"
+
+msgid "Disc Creation"
+msgstr "Создание диска"
+
+msgid "Create Blu-ray / DVD"
+msgstr "Создать Blu-ray / DVD"
+
+# Настройки и О программе
+msgid "System Default"
+msgstr "Системный по умолчанию"
+
+msgid "Storage & Temporary Files"
+msgstr "Хранилище и временные файлы"
+
+msgid "Disk space used during master preparation"
+msgstr "Место на диске для подготовки мастера"
+
+msgid "Temporary working folder"
+msgstr "Временная рабочая папка"
+
+msgid "Default (~/.cache/hires-br-studio)"
+msgstr "По умолчанию (~/.cache/hires-br-studio)"
+
+msgid "Reset to default folder (~/.cache)"
+msgstr "Сбросить на папку по умолчанию (~/.cache)"
+
+msgid "Change…"
+msgstr "Изменить…"
+
+msgid "Automatic cleanup"
+msgstr "Автоматическая очистка"
+
+msgid "Delete temporary files on successful completion"
+msgstr "Удалять временные файлы после успешного завершения"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Notify on completion"
+msgstr "Уведомлять о завершении"
+
+msgid "Send a desktop notification when disc or ISO completes"
+msgstr "Отправлять системное уведомление по завершении записи диска или ISO"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Application language"
+msgstr "Язык приложения"
+
+msgid "Restart the application to apply the change"
+msgstr "Перезапустите приложение, чтобы применить изменения"
+
+msgid "Audio"
+msgstr "Звук"
+
+msgid "EBU R128 Normalization"
+msgstr "Нормализация EBU R128"
+
+msgid "Perceptual adjustment when 'Normalize loudness' is enabled"
+msgstr "Настройка громкости при включённой функции «Нормализация громкости»"
+
+msgid "Target Level (Target LUFS)"
+msgstr "Целевой уровень (Target LUFS)"
+
+msgid "-23 LUFS (EBU R128 Standard / Film & TV)"
+msgstr "-23 LUFS (Стандарт EBU R128 / Кино и ТВ)"
+
+msgid "-18 LUFS (Audiophile / High Dynamic Range)"
+msgstr "-18 LUFS (Аудиофильский / Высокий динамический диапазон)"
+
+msgid "-14 LUFS (Commercial / Streaming)"
+msgstr "-14 LUFS (Коммерческий / Стриминг)"
+
+msgid "Processor Performance"
+msgstr "Производительность процессора"
+
+msgid "Concurrent CPU threads"
+msgstr "Потоки процессора"
+
+msgid "Automatic (All cores)"
+msgstr "Автоматически (Все ядра)"
+
+msgid "2 threads (Quiet / Lower heat)"
+msgstr "2 потока (Тихий режим / Меньше нагрева)"
+
+msgid "4 threads (Balanced)"
+msgstr "4 потока (Сбалансированный)"
+
+msgid "8 threads (High performance)"
+msgstr "8 потоков (Высокая производительность)"
+
+msgid "Discs"
+msgstr "Диски"
+
+msgid "Default Settings on Startup"
+msgstr "Настройки по умолчанию при запуске"
+
+msgid "Preselected options each time you open the application"
+msgstr "Параметры, выбираемые при каждом запуске приложения"
+
+msgid "Default disc type"
+msgstr "Тип диска по умолчанию"
+
+msgid "Default output format"
+msgstr "Формат вывода по умолчанию"
+
+msgid "ISO Image (.iso)"
+msgstr "Образ ISO (.iso)"
+
+msgid "Folder (BDMV / VIDEO_TS)"
+msgstr "Папка (BDMV / VIDEO_TS)"
+
+msgid "Default TV standard (DVD)"
+msgstr "Стандарт ТВ по умолчанию (DVD)"
+
+msgid "PAL (Europe / 25 fps)"
+msgstr "PAL (Европа / 25 кадр/с)"
+
+msgid "NTSC (Americas / Japan)"
+msgstr "NTSC (Америка / Япония)"
+
+msgid "Project Direction & Integration"
+msgstr "Руководство проектом и интеграция"
+
+msgid "UX/UI Design"
+msgstr "UX/UI-дизайн"
+
+msgid "English & Spanish"
+msgstr "Английский и испанский"
+
+msgid "Portuguese - Portugal & Brazil"
+msgstr "Португальский (Португалия и Бразилия)"
+
+msgid "Free Projects and Multimedia Engines"
+msgstr "Свободные проекты и мультимедийные движки"
+
+msgid "The FFmpeg Project"
+msgstr "Проект FFmpeg"
+
+msgid "The tsMuxeR Community"
+msgstr "Сообщество tsMuxeR"
+
+msgid "The dvdauthor Team"
+msgstr "Команда dvdauthor"
+
+msgid "The SoX Project"
+msgstr "Проект SoX"
+
+msgid "mkisofs / genisoimage tools"
+msgstr "Инструменты mkisofs / genisoimage"
+
+msgid "Technical Assistance"
+msgstr "Техническая поддержка"
+
+msgid "Gemini (AI Code Engine)"
+msgstr "Gemini (ИИ-движок кода)"
