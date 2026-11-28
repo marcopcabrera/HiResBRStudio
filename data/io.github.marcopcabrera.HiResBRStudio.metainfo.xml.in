@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.marcopcabrera.HiResBRStudio</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Hi-Res BR Studio</name>
+  <summary>Audiophile 24-bit Hi-Res audio authoring tool for Blu-ray and DVD discs</summary>
+
+  <description>
+    <p>
+      Hi-Res BR Studio is a dedicated free software application designed for audiophiles and music lovers to create standalone Blu-ray (BDMV) and DVD-Video optical discs featuring pure, uncompressed 24-bit LPCM audio with bit-exact verification.
+    </p>
+    <p>Key features:</p>
+    <ul>
+      <li>Full support for 24-bit audio at 48, 96, and 192 kHz sample rates.</li>
+      <li>Direct generation of ready-to-burn UDF 2.50 ISO disc images and official folder structures (BDMV and VIDEO_TS).</li>
+      <li>Wide format compatibility: FLAC, WAV, ALAC, AIFF, and DSD with seamless gapless playback and chapter marks.</li>
+      <li>High-definition 16:9 cover art mode with centered display for square album artwork.</li>
+      <li>Optional intelligent EBU R128 loudness normalization without peak clipping.</li>
+      <li>Adaptive, modern user interface built with native GNOME Libadwaita and Ultrawide monitor support.</li>
+    </ul>
+  </description>
+
+  <!-- Author / Developer -->
+  <developer id="io.github.marcopcabrera">
+    <name>Marco P. Cabrera</name>
+  </developer>
+
+  <!-- Official Project Links -->
+  <url type="homepage">https://github.com/marcopcabrera/HiResBRStudio</url>
+  <url type="vcs-browser">https://github.com/marcopcabrera/HiResBRStudio</url>
+  <url type="bugtracker">https://github.com/marcopcabrera/HiResBRStudio/issues</url>
+
+  <translation type="gettext">hires-br-studio</translation>
+  <launchable type="desktop-id">io.github.marcopcabrera.HiResBRStudio.desktop</launchable>
+  <content_rating type="oars-1.1" />
+
+  <!-- GNOME Brand Accent Color -->
+  <branding>
+    <color type="primary" scheme_preference="light">#3584e4</color>
+    <color type="primary" scheme_preference="dark">#1c71d8</color>
+  </branding>
+
+<!-- Screenshots for Software Centers -->
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/marcopcabrera/HiResBRStudio/main/data/screenshots/main-window.png</image>
+      <caption>Main authoring window showing tracklist, cover art preview, and disc settings</caption>
+    </screenshot>
+  </screenshots>
+
+  <!-- Release History -->
+  <releases>
+    <release version="1.0.0" date="2026-03-24">
+      <description>
+        <p>First official public release:</p>
+        <ul>
+          <li>Pure 24-bit / 192 kHz Blu-ray BDMV audio authoring.</li>
+          <li>High-resolution 24-bit / 96 kHz DVD-Video authoring (PAL and NTSC).</li>
+          <li>Direct UDF 2.50 ISO disc image creation.</li>
+          <li>Support for FLAC, WAV, ALAC, AIFF, and DSD audio sources.</li>
+          <li>Adaptive GNOME Libadwaita interface with Ultrawide screen support.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+
+</component>
