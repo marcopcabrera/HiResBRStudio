@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Hi-Res BR Studio
+GenericName=Hi-Res Audio Disc Authoring
+Comment=Create 24-bit Hi-Res Audio Blu-ray and DVD-Video discs
+Exec=hires-br-studio
+Icon=io.github.marcopcabrera.HiResBRStudio
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;AudioVideoEditing;DiscBurning;
+Keywords=audio;audiophile;hires;bluray;dvd;disc;lpcm;flac;iso;authoring;burner;
+StartupNotify=true
+DBusActivatable=false
