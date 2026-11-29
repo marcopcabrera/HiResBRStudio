@@ -363,3 +363,133 @@ msgstr "Technische Unterstützung"
 
 msgid "Gemini (AI Code Engine)"
 msgstr "Gemini (KI-Code-Engine)"
+
+# Dateidialoge und Filter
+msgid "Select Hi-Res Audio Tracks"
+msgstr "Hi-Res-Audiodateien auswählen"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Hi-Res Audio (FLAC, WAV, ALAC, DSD)"
+msgstr "Hi-Res-Audio (FLAC, WAV, ALAC, DSD)"
+
+msgid "Select Cover Image"
+msgstr "Cover-Bild auswählen"
+
+msgid "Select"
+msgstr "Auswählen"
+
+msgid "Images (PNG, JPG, WEBP)"
+msgstr "Bilder (PNG, JPG, WEBP)"
+
+msgid "Save ISO Image"
+msgstr "ISO-Abbild speichern"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "ISO Disc Image (*.iso)"
+msgstr "ISO-Disc-Abbild (*.iso)"
+
+msgid "Select Destination Folder"
+msgstr "Zielordner auswählen"
+
+msgid "Select Folder"
+msgstr "Ordner auswählen"
+
+msgid "96 kHz (High Fidelity)"
+msgstr "96 kHz (Hohe Wiedergabetreue)"
+
+msgid "48 kHz (Standard)"
+msgstr "48 kHz (Standard)"
+
+msgid "Creating"
+msgstr "Erstelle"
+
+msgid "Starting master preparation…"
+msgstr "Master-Vorbereitung wird gestartet…"
+
+msgid "Stop disc creation?"
+msgstr "Disc-Erstellung anhalten?"
+
+msgid "If you cancel now, progress will be lost and temporary files will be cleaned up."
+msgstr "Wenn Sie jetzt abbrechen, geht der Fortschritt verloren und temporäre Dateien werden gelöscht."
+
+msgid "Continue Processing"
+msgstr "Verarbeitung fortsetzen"
+
+msgid "Yes, Cancel"
+msgstr "Ja, abbrechen"
+
+msgid "Starting track encoding…"
+msgstr "Titelkodierung wird gestartet…"
+
+msgid "Packaging ISO image…"
+msgstr "ISO-Abbild wird gepackt…"
+
+msgid "Finished!"
+msgstr "Abgeschlossen!"
+
+msgid "ISO created: {}"
+msgstr "ISO erstellt: {}"
+
+msgid "Structure ready in: {}"
+msgstr "Struktur bereit unter: {}"
+
+msgid "Disc created successfully!"
+msgstr "Disc erfolgreich erstellt!"
+
+msgid "Error:"
+msgstr "Fehler:"
+
+msgid "FFmpeg (audio and video encoding)"
+msgstr "FFmpeg (Audio- und Videokodierung)"
+
+msgid "FFprobe (audio metadata analysis)"
+msgstr "FFprobe (Metadatenanalyse)"
+
+msgid "dvdauthor (DVD-Video authoring)"
+msgstr "dvdauthor (DVD-Video-Authoring)"
+
+msgid "tsMuxeR (Blu-ray BDMV muxing)"
+msgstr "tsMuxeR (Blu-ray-BDMV-Multiplexen)"
+
+msgid "mkisofs or genisoimage (ISO disc image creation)"
+msgstr "mkisofs oder genisoimage (ISO-Abbilderstellung)"
+
+msgid "The following tools are required on your system to create this disc:"
+msgstr "Die folgenden Werkzeuge sind auf Ihrem System erforderlich, um diese Disc zu erstellen:"
+
+msgid "Please install them via your package manager or place them in ~/.local/bin/"
+msgstr "Bitte installieren Sie diese über Ihre Paketverwaltung oder legen Sie sie in ~/.local/bin/ ab"
+
+msgid "Insufficient free disk space:"
+msgstr "Unzureichender freier Speicherplatz:"
+
+msgid "Approximate space required:"
+msgstr "Ungefähr benötigter Speicherplatz:"
+
+msgid "Currently available space:"
+msgstr "Derzeit verfügbarer Speicherplatz:"
+
+msgid "Please free up disk space or choose another destination folder."
+msgstr "Bitte geben Sie Speicherplatz frei oder wählen Sie einen anderen Zielordner."
+
+msgid "Insufficient space in temporary folder"
+msgstr "Unzureichender Speicherplatz im temporären Ordner"
+
+msgid "Required for processing:"
+msgstr "Für die Verarbeitung erforderlich:"
+
+msgid "Available on that drive:"
+msgstr "Auf diesem Laufwerk verfügbar:"
+
+msgid "Insufficient space in destination folder"
+msgstr "Unzureichender Speicherplatz im Zielordner"
+
+msgid "Required for ISO image:"
+msgstr "Für das ISO-Abbild erforderlich:"
+
+msgid "Creating {}"
+msgstr "Erstelle {}"

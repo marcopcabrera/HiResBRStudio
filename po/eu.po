@@ -364,3 +364,133 @@ msgstr "Laguntza teknikoa"
 
 msgid "Gemini (AI Code Engine)"
 msgstr "Gemini (AA kode-motorra)"
+
+# Fitxategi-elkarrizketak eta iragazkiak
+msgid "Select Hi-Res Audio Tracks"
+msgstr "Hautatu Hi-Res audio-pistak"
+
+msgid "Add"
+msgstr "Gehitu"
+
+msgid "Hi-Res Audio (FLAC, WAV, ALAC, DSD)"
+msgstr "Hi-Res Audioa (FLAC, WAV, ALAC, DSD)"
+
+msgid "Select Cover Image"
+msgstr "Hautatu azalaren irudia"
+
+msgid "Select"
+msgstr "Hautatu"
+
+msgid "Images (PNG, JPG, WEBP)"
+msgstr "Irudiak (PNG, JPG, WEBP)"
+
+msgid "Save ISO Image"
+msgstr "Gorde ISO irudia"
+
+msgid "Save"
+msgstr "Gorde"
+
+msgid "ISO Disc Image (*.iso)"
+msgstr "ISO disko-irudia (*.iso)"
+
+msgid "Select Destination Folder"
+msgstr "Hautatu helburuko karpeta"
+
+msgid "Select Folder"
+msgstr "Hautatu karpeta"
+
+msgid "96 kHz (High Fidelity)"
+msgstr "96 kHz (Fideltasun handikoa)"
+
+msgid "48 kHz (Standard)"
+msgstr "48 kHz (Estandarra)"
+
+msgid "Creating"
+msgstr "Sortzen:"
+
+msgid "Starting master preparation…"
+msgstr "Masterraren prestaketa hasten…"
+
+msgid "Stop disc creation?"
+msgstr "Diskoaren sorkuntza gelditu?"
+
+msgid "If you cancel now, progress will be lost and temporary files will be cleaned up."
+msgstr "Orain bertan behera uzten baduzu, aurrerapena galduko da eta aldi baterako fitxategiak garbituko dira."
+
+msgid "Continue Processing"
+msgstr "Jarraitu prozesatzen"
+
+msgid "Yes, Cancel"
+msgstr "Bai, bertan behera utzi"
+
+msgid "Starting track encoding…"
+msgstr "Pistak kodetzen hasten…"
+
+msgid "Packaging ISO image…"
+msgstr "ISO irudia paketatzen…"
+
+msgid "Finished!"
+msgstr "Amaituta!"
+
+msgid "ISO created: {}"
+msgstr "ISO sortua: {}"
+
+msgid "Structure ready in: {}"
+msgstr "Egitura prest hemen: {}"
+
+msgid "Disc created successfully!"
+msgstr "Diskoa arrakastaz sortu da!"
+
+msgid "Error:"
+msgstr "Errorea:"
+
+msgid "FFmpeg (audio and video encoding)"
+msgstr "FFmpeg (audio eta bideo kodetzea)"
+
+msgid "FFprobe (audio metadata analysis)"
+msgstr "FFprobe (audioaren metadatuak aztertzea)"
+
+msgid "dvdauthor (DVD-Video authoring)"
+msgstr "dvdauthor (DVD-Video egilegoa)"
+
+msgid "tsMuxeR (Blu-ray BDMV muxing)"
+msgstr "tsMuxeR (Blu-ray BDMV multiplexatzea)"
+
+msgid "mkisofs or genisoimage (ISO disc image creation)"
+msgstr "mkisofs edo genisoimage (ISO disko-irudia sortzea)"
+
+msgid "The following tools are required on your system to create this disc:"
+msgstr "Disko hau sortzeko honako tresna hauek behar dira zure sisteman:"
+
+msgid "Please install them via your package manager or place them in ~/.local/bin/"
+msgstr "Instalatu itzazu zure pakete-kudeatzailearen bidez edo jarri ~/.local/bin/ karpetan"
+
+msgid "Insufficient free disk space:"
+msgstr "Ez dago nahikoa disko-leku libre:"
+
+msgid "Approximate space required:"
+msgstr "Gutxi gorabeherako leku beharrezkoa:"
+
+msgid "Currently available space:"
+msgstr "Unean erabilgarri dagoen lekua:"
+
+msgid "Please free up disk space or choose another destination folder."
+msgstr "Mesedez, askatu disko-lekua edo aukeratu beste helburu-karpeta bat."
+
+msgid "Insufficient space in temporary folder"
+msgstr "Ez dago nahikoa leku aldi baterako karpetan"
+
+msgid "Required for processing:"
+msgstr "Prozesatzeko beharrezkoa:"
+
+msgid "Available on that drive:"
+msgstr "Unitate horretan erabilgarri:"
+
+msgid "Insufficient space in destination folder"
+msgstr "Ez dago nahikoa leku helburuko karpetan"
+
+msgid "Required for ISO image:"
+msgstr "ISO irudirako beharrezkoa:"
+
+msgid "Creating {}"
+msgstr "{} sortzen"

@@ -363,3 +363,133 @@ msgstr "技術支援"
 
 msgid "Gemini (AI Code Engine)"
 msgstr "Gemini (AI コードエンジン)"
+
+# ファイルダイアログとフィルター
+msgid "Select Hi-Res Audio Tracks"
+msgstr "ハイレゾ音声トラックを選択"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Hi-Res Audio (FLAC, WAV, ALAC, DSD)"
+msgstr "ハイレゾ音声 (FLAC, WAV, ALAC, DSD)"
+
+msgid "Select Cover Image"
+msgstr "カバー画像を選択"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Images (PNG, JPG, WEBP)"
+msgstr "画像 (PNG, JPG, WEBP)"
+
+msgid "Save ISO Image"
+msgstr "ISO イメージを保存"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "ISO Disc Image (*.iso)"
+msgstr "ISO ディスクイメージ (*.iso)"
+
+msgid "Select Destination Folder"
+msgstr "保存先フォルダーを選択"
+
+msgid "Select Folder"
+msgstr "フォルダーを選択"
+
+msgid "96 kHz (High Fidelity)"
+msgstr "96 kHz (高忠実度)"
+
+msgid "48 kHz (Standard)"
+msgstr "48 kHz (標準)"
+
+msgid "Creating"
+msgstr "作成中:"
+
+msgid "Starting master preparation…"
+msgstr "マスターの準備を開始しています…"
+
+msgid "Stop disc creation?"
+msgstr "ディスクの作成を中止しますか？"
+
+msgid "If you cancel now, progress will be lost and temporary files will be cleaned up."
+msgstr "今キャンセルすると、進行状況は失われ、一時ファイルは削除されます。"
+
+msgid "Continue Processing"
+msgstr "処理を続行"
+
+msgid "Yes, Cancel"
+msgstr "はい、中止します"
+
+msgid "Starting track encoding…"
+msgstr "トラックのエンコードを開始しています…"
+
+msgid "Packaging ISO image…"
+msgstr "ISO イメージをパッケージ化しています…"
+
+msgid "Finished!"
+msgstr "完了しました！"
+
+msgid "ISO created: {}"
+msgstr "ISO を作成しました: {}"
+
+msgid "Structure ready in: {}"
+msgstr "フォルダー構造を作成しました: {}"
+
+msgid "Disc created successfully!"
+msgstr "ディスクが正常に作成されました！"
+
+msgid "Error:"
+msgstr "エラー:"
+
+msgid "FFmpeg (audio and video encoding)"
+msgstr "FFmpeg (音声・動画エンコード)"
+
+msgid "FFprobe (audio metadata analysis)"
+msgstr "FFprobe (音声メタデータ解析)"
+
+msgid "dvdauthor (DVD-Video authoring)"
+msgstr "dvdauthor (DVD-Video オーサリング)"
+
+msgid "tsMuxeR (Blu-ray BDMV muxing)"
+msgstr "tsMuxeR (Blu-ray BDMV 多重化)"
+
+msgid "mkisofs or genisoimage (ISO disc image creation)"
+msgstr "mkisofs または genisoimage (ISO ディスクイメージ作成)"
+
+msgid "The following tools are required on your system to create this disc:"
+msgstr "このディスクを作成するには、システムに次のツールが必要です:"
+
+msgid "Please install them via your package manager or place them in ~/.local/bin/"
+msgstr "パッケージマネージャー経由でインストールするか、~/.local/bin/ に配置してください"
+
+msgid "Insufficient free disk space:"
+msgstr "ディスクの空き容量が不足しています:"
+
+msgid "Approximate space required:"
+msgstr "必要な概算容量:"
+
+msgid "Currently available space:"
+msgstr "現在利用可能な容量:"
+
+msgid "Please free up disk space or choose another destination folder."
+msgstr "ディスクの空き容量を増やすか、別の保存先フォルダーを選択してください。"
+
+msgid "Insufficient space in temporary folder"
+msgstr "一時フォルダーの空き容量が不足しています"
+
+msgid "Required for processing:"
+msgstr "処理に必要な容量:"
+
+msgid "Available on that drive:"
+msgstr "そのドライブの利用可能容量:"
+
+msgid "Insufficient space in destination folder"
+msgstr "保存先フォルダーの空き容量が不足しています"
+
+msgid "Required for ISO image:"
+msgstr "ISO イメージに必要な容量:"
+
+msgid "Creating {}"
+msgstr "{} を作成中"

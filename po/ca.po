@@ -363,3 +363,133 @@ msgstr "Assistència tècnica"
 
 msgid "Gemini (AI Code Engine)"
 msgstr "Gemini (Motor de codi IA)"
+
+# Diàlegs de fitxers i filtres
+msgid "Select Hi-Res Audio Tracks"
+msgstr "Seleccionar pistes d'àudio Hi-Res"
+
+msgid "Add"
+msgstr "Afegir"
+
+msgid "Hi-Res Audio (FLAC, WAV, ALAC, DSD)"
+msgstr "Àudio Hi-Res (FLAC, WAV, ALAC, DSD)"
+
+msgid "Select Cover Image"
+msgstr "Seleccionar imatge de portada"
+
+msgid "Select"
+msgstr "Seleccionar"
+
+msgid "Images (PNG, JPG, WEBP)"
+msgstr "Imatges (PNG, JPG, WEBP)"
+
+msgid "Save ISO Image"
+msgstr "Desar imatge ISO"
+
+msgid "Save"
+msgstr "Desar"
+
+msgid "ISO Disc Image (*.iso)"
+msgstr "Imatge de disc ISO (*.iso)"
+
+msgid "Select Destination Folder"
+msgstr "Seleccionar carpeta de destinació"
+
+msgid "Select Folder"
+msgstr "Seleccionar carpeta"
+
+msgid "96 kHz (High Fidelity)"
+msgstr "96 kHz (Alta Fidelitat)"
+
+msgid "48 kHz (Standard)"
+msgstr "48 kHz (Estàndard)"
+
+msgid "Creating"
+msgstr "Creant"
+
+msgid "Starting master preparation…"
+msgstr "Iniciant preparació del màster…"
+
+msgid "Stop disc creation?"
+msgstr "Voleu aturar la creació del disc?"
+
+msgid "If you cancel now, progress will be lost and temporary files will be cleaned up."
+msgstr "Si cancel·leu ara, es perdrà el progrés i s'eliminaran els fitxers temporals."
+
+msgid "Continue Processing"
+msgstr "Continuar processament"
+
+msgid "Yes, Cancel"
+msgstr "Sí, cancel·lar"
+
+msgid "Starting track encoding…"
+msgstr "Iniciant codificació de pistes…"
+
+msgid "Packaging ISO image…"
+msgstr "Empaquetant imatge ISO…"
+
+msgid "Finished!"
+msgstr "Finalitzat!"
+
+msgid "ISO created: {}"
+msgstr "ISO creada: {}"
+
+msgid "Structure ready in: {}"
+msgstr "Estructura a punt a: {}"
+
+msgid "Disc created successfully!"
+msgstr "Disc creat amb èxit!"
+
+msgid "Error:"
+msgstr "Error:"
+
+msgid "FFmpeg (audio and video encoding)"
+msgstr "FFmpeg (codificació d'àudio i vídeo)"
+
+msgid "FFprobe (audio metadata analysis)"
+msgstr "FFprobe (anàlisi de metadades d'àudio)"
+
+msgid "dvdauthor (DVD-Video authoring)"
+msgstr "dvdauthor (autoria de DVD-Video)"
+
+msgid "tsMuxeR (Blu-ray BDMV muxing)"
+msgstr "tsMuxeR (multiplexat Blu-ray BDMV)"
+
+msgid "mkisofs or genisoimage (ISO disc image creation)"
+msgstr "mkisofs o genisoimage (creació d'imatge ISO)"
+
+msgid "The following tools are required on your system to create this disc:"
+msgstr "Calen les eines següents al sistema per crear aquest disc:"
+
+msgid "Please install them via your package manager or place them in ~/.local/bin/"
+msgstr "Instal·leu-les mitjançant el gestor de paquets o col·loqueu-les a ~/.local/bin/"
+
+msgid "Insufficient free disk space:"
+msgstr "Espai lliure al disc insuficient:"
+
+msgid "Approximate space required:"
+msgstr "Espai aproximat necessari:"
+
+msgid "Currently available space:"
+msgstr "Espai disponible actual:"
+
+msgid "Please free up disk space or choose another destination folder."
+msgstr "Allibereu espai a la unitat o seleccioneu una altra carpeta de destinació."
+
+msgid "Insufficient space in temporary folder"
+msgstr "Espai insuficient a la carpeta temporal"
+
+msgid "Required for processing:"
+msgstr "Necessari per al processament:"
+
+msgid "Available on that drive:"
+msgstr "Disponible en aquesta unitat:"
+
+msgid "Insufficient space in destination folder"
+msgstr "Espai insuficient a la carpeta de destinació"
+
+msgid "Required for ISO image:"
+msgstr "Necessari per a la imatge ISO:"
+
+msgid "Creating {}"
+msgstr "Creant {}"

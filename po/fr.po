@@ -344,3 +344,133 @@ msgstr "Assistance technique"
 
 msgid "Gemini (AI Code Engine)"
 msgstr "Gemini (Moteur de code IA)"
+
+# Boîtes de dialogue de fichiers et filtres
+msgid "Select Hi-Res Audio Tracks"
+msgstr "Sélectionner les pistes audio Hi-Res"
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "Hi-Res Audio (FLAC, WAV, ALAC, DSD)"
+msgstr "Audio Hi-Res (FLAC, WAV, ALAC, DSD)"
+
+msgid "Select Cover Image"
+msgstr "Sélectionner une image de pochette"
+
+msgid "Select"
+msgstr "Sélectionner"
+
+msgid "Images (PNG, JPG, WEBP)"
+msgstr "Images (PNG, JPG, WEBP)"
+
+msgid "Save ISO Image"
+msgstr "Enregistrer l'image ISO"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "ISO Disc Image (*.iso)"
+msgstr "Image disque ISO (*.iso)"
+
+msgid "Select Destination Folder"
+msgstr "Sélectionner le dossier de destination"
+
+msgid "Select Folder"
+msgstr "Sélectionner un dossier"
+
+msgid "96 kHz (High Fidelity)"
+msgstr "96 kHz (Haute Fidélité)"
+
+msgid "48 kHz (Standard)"
+msgstr "48 kHz (Standard)"
+
+msgid "Creating"
+msgstr "Création de"
+
+msgid "Starting master preparation…"
+msgstr "Démarrage de la préparation du master…"
+
+msgid "Stop disc creation?"
+msgstr "Arrêter la création du disque ?"
+
+msgid "If you cancel now, progress will be lost and temporary files will be cleaned up."
+msgstr "Annuler maintenant supprimera la progression et les fichiers temporaires."
+
+msgid "Continue Processing"
+msgstr "Poursuivre le traitement"
+
+msgid "Yes, Cancel"
+msgstr "Oui, annuler"
+
+msgid "Starting track encoding…"
+msgstr "Début de l'encodage des pistes…"
+
+msgid "Packaging ISO image…"
+msgstr "Création de l'image ISO…"
+
+msgid "Finished!"
+msgstr "Terminé !"
+
+msgid "ISO created: {}"
+msgstr "ISO créée : {}"
+
+msgid "Structure ready in: {}"
+msgstr "Structure prête dans : {}"
+
+msgid "Disc created successfully!"
+msgstr "Disque créé avec succès !"
+
+msgid "Error:"
+msgstr "Erreur :"
+
+msgid "FFmpeg (audio and video encoding)"
+msgstr "FFmpeg (encodage audio et vidéo)"
+
+msgid "FFprobe (audio metadata analysis)"
+msgstr "FFprobe (analyse des métadonnées audio)"
+
+msgid "dvdauthor (DVD-Video authoring)"
+msgstr "dvdauthor (création DVD-Video)"
+
+msgid "tsMuxeR (Blu-ray BDMV muxing)"
+msgstr "tsMuxeR (multiplexage Blu-ray BDMV)"
+
+msgid "mkisofs or genisoimage (ISO disc image creation)"
+msgstr "mkisofs ou genisoimage (création d'image ISO)"
+
+msgid "The following tools are required on your system to create this disc:"
+msgstr "Les outils suivants sont requis sur votre système pour créer ce disque :"
+
+msgid "Please install them via your package manager or place them in ~/.local/bin/"
+msgstr "Veuillez les installer via votre gestionnaire de paquets ou les placer dans ~/.local/bin/"
+
+msgid "Insufficient free disk space:"
+msgstr "Espace disque libre insuffisant :"
+
+msgid "Approximate space required:"
+msgstr "Espace requis approximatif :"
+
+msgid "Currently available space:"
+msgstr "Espace actuellement disponible :"
+
+msgid "Please free up disk space or choose another destination folder."
+msgstr "Veuillez libérer de l'espace disque ou choisir un autre dossier de destination."
+
+msgid "Insufficient space in temporary folder"
+msgstr "Espace insuffisant dans le dossier temporaire"
+
+msgid "Required for processing:"
+msgstr "Requis pour le traitement :"
+
+msgid "Available on that drive:"
+msgstr "Disponible sur ce disque :"
+
+msgid "Insufficient space in destination folder"
+msgstr "Espace insuffisant dans le dossier de destination"
+
+msgid "Required for ISO image:"
+msgstr "Requis pour l'image ISO :"
+
+msgid "Creating {}"
+msgstr "Création de {}"
