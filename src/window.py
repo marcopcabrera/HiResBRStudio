@@ -892,10 +892,10 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         1. Mismo artista y mismo álbum: 'Artista - Álbum'
         2. Mismo artista y varios álbumes: 'Artista - Mix'
         3. Varios artistas: Nombre de carpeta o 'Various Artists - Mix'
+        Limpia espacios/guiones para evitar "___" en VLC.
         """
         import unicodedata
 
-        # Si el usuario escribió un nombre propio en "Examinar..."
         if self._custom_stem:
             title = self._custom_stem
         elif self.track_paths:
@@ -906,7 +906,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
                 distinct_artists = set()
                 primary_artist = ""
 
-                # Analizar todas las pistas de la lista
                 for p in self.track_paths:
                     try:
                         inf = probe_audio(p)
@@ -920,21 +919,18 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
                     except Exception:
                         pass
 
-                # CASO 1: Varios artistas distintos (Compilación)
-                if len(distinct_artists) > 1:
+                is_compilation = (len(distinct_albums) > 1 or len(distinct_artists) > 1)
+
+                if is_compilation:
                     parent_name = self.track_paths[0].parent.name
                     generic_dirs = {"music", "música", "descargas", "downloads", "desktop", "escritorio", "home"}
                     if parent_name.lower() not in generic_dirs:
                         title = parent_name
                     else:
                         title = "Various Artists - Mix"
-
-                # CASO 2: Mismo artista, pero canciones de distintos álbumes
                 elif len(distinct_albums) > 1:
                     artist = primary_artist or "Artist"
                     title = f"{artist} - Mix"
-
-                # CASO 3: Mismo artista y mismo álbum (Álbum oficial de estudio)
                 else:
                     if first_info.album:
                         title = f"{first_info.artist} - {first_info.album}" if first_info.artist else first_info.album
@@ -951,20 +947,19 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
             disc = self._get_current_disc_info()
             return "DVD_AUDIO" if disc["is_dvd"] else "BLURAY_AUDIO"
 
-        # 3. Limpieza universal para compatibilidad con cualquier reproductor físico
+        # Normalización ASCII y limpieza de " - " para evitar "___" en VLC
         nfkd = unicodedata.normalize('NFKD', title)
         ascii_text = nfkd.encode('ASCII', 'ignore').decode('ASCII')
 
-        # Reemplazar " - " o espacios por un solo guion bajo limpio (evita los tres guiones bajos "___")
         import re
         clean = ascii_text.replace(" - ", "_").replace("-", "_")
         clean = re.sub(r'[^A-Za-z0-9_]+', '_', clean)
         clean = re.sub(r'_+', '_', clean).strip('_')
 
-        # Máximo 30 caracteres oficiales UDF/ISO
         return clean[:30] if clean else "HIRES_AUDIO"
 
     def _update_auto_destination(self) -> None:
+        self._overwrite_confirmed_by_picker = False
         if self._custom_dir is not None or self._custom_stem is not None:
             base_dir = self._custom_dir if self._custom_dir else Path.home()
         elif self.track_paths:
@@ -1355,6 +1350,7 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
                 self._custom_dir = chosen.parent
                 self._custom_stem = None if chosen.name in DEFAULT_NAMES else chosen.stem
                 self.destination_path = chosen
+                self._overwrite_confirmed_by_picker = True
                 self.lbl_dest_sub.set_label(self._format_display_path(self.destination_path))
                 self.update_capacity()
         except GLib.Error as e:
@@ -1538,11 +1534,13 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         is_iso = (self.dropdown_output_format.get_selected() == 0)
         tv_standard = "pal" if self.dropdown_tv_standard.get_selected() == 0 else "ntsc"
 
+        # 1. Comprobar herramientas externas
         missing_tools = self._check_required_tools(is_dvd, is_iso)
         if missing_tools:
             self._show_missing_tools_dialog(missing_tools)
             return
 
+        # 2. Comprobar espacio en disco disponible
         space_ok, space_error_msg = self._check_disk_space(is_iso)
         if not space_ok:
             dialog_space = Adw.MessageDialog.new(
@@ -1563,7 +1561,8 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
 
         loudnorm = self.switch_loudnorm.get_active()
 
-        if self.destination_path.exists():
+        # 3. Confirmación si el destino ya existe (solo si no fue verificado en "Examinar...")
+        if self.destination_path.exists() and not getattr(self, "_overwrite_confirmed_by_picker", False):
             dialog_exist = Adw.MessageDialog.new(
                 self,
                 _("Destination already exists"),
@@ -1587,6 +1586,7 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
             dialog_exist.present()
             return
 
+        self._overwrite_confirmed_by_picker = False
         self._proceed_with_creation(is_dvd, rate, loudnorm, is_iso, tv_standard, disc_label)
 
     def _proceed_with_creation(self, is_dvd, rate, loudnorm, is_iso, tv_standard, disc_label) -> None:
