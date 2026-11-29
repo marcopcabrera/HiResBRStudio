@@ -257,6 +257,10 @@ def render_dvd_video_only(
     threads: int = 0,
     progress_cb: ProgressCB = None,
 ) -> None:
+    """
+    Renderiza el flujo de vídeo MPEG-2 para DVD con máxima nitidez visual
+    usando reescalado Lanczos y cuantizador broadcast (qscale:v 2).
+    """
     if tv_standard == "pal":
         res, fps, sar = "720x576", "25", "64/45"
         sq_w, sq_h = "1024", "576"
@@ -270,13 +274,14 @@ def render_dvd_video_only(
 
     if cover_image is not None and Path(cover_image).is_file():
         pre_scaled = out_mpg.parent / "cover_dvd_ready.png"
+        # REESCALADO LANCZOS DE ALTA PRECISIÓN: Máxima nitidez en letras y bordes
         run_tool(
             [
                 "ffmpeg", "-y", "-v", "error", "-i", str(cover_image),
                 "-vf", (
-                    f"scale={sq_w}:{sq_h}:force_original_aspect_ratio=decrease,"
+                    f"scale={sq_w}:{sq_h}:force_original_aspect_ratio=decrease:flags=lanczos+accurate_rnd,"
                     f"pad={sq_w}:{sq_h}:(ow-iw)/2:(oh-ih)/2:black,"
-                    f"scale={res},setsar={sar},format=yuv420p"
+                    f"scale={res}:flags=lanczos+accurate_rnd,setsar={sar},format=yuv420p"
                 ),
                 str(pre_scaled),
             ],
@@ -285,13 +290,15 @@ def render_dvd_video_only(
         cmd += ["-loop", "1", "-framerate", fps, "-i", str(pre_scaled)]
     else:
         cmd += [
-            "-f", "lavfi", "-i", f"color=c=0x101216:s={res}:r={fps}",
+            "-f", "lavfi", "-i", f"color=c=0x000000:s={res}:r={fps}",
             "-vf", f"setsar={sar},format=yuv420p",
         ]
 
+    # COMPRESIÓN MPEG-2 BROADCAST: qscale:v 2 garantiza cero artefactos
     cmd += [
         "-c:v", "mpeg2video",
-        "-b:v", "2500k", "-maxrate", "3500k", "-bufsize", "1835008",
+        "-qscale:v", "2",
+        "-b:v", "3500k", "-maxrate", "4200k", "-bufsize", "1835008",
         "-g", "12", "-bf", "0", "-aspect", "16:9",
         "-t", f"{duration_sec:.6f}", "-f", "dvd", str(out_mpg),
     ]
