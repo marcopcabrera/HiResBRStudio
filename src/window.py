@@ -20,10 +20,12 @@
 from gettext import gettext as _
 import json
 import os
+import sys
 from pathlib import Path
 import shutil
 import tempfile
 import threading
+import unicodedata
 
 from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, GObject, Gtk
 
@@ -31,7 +33,7 @@ from .core.audio_probe import probe_audio
 from .core.bluray_24bit import build_bluray_24bit_disc
 from .core.disc_image import build_bluray_iso, build_dvd_iso
 from .core.dvd_24bit import build_dvd_24bit_disc
-from .core.tool_runner import cancel_current_process, reset_cancel_state
+from .core.tool_runner import cancel_current_process, has_tool, reset_cancel_state
 
 
 # =============================================================================
@@ -136,10 +138,7 @@ DEFAULT_SETTINGS = {
 
 
 def resolve_portal_path(p: Path) -> Path:
-    """
-    Resuelve rutas enmascaradas por el Document Portal de Flatpak (/run/user/.../doc/)
-    devolviendo la ruta real en el sistema anfitrión mediante atributos extendidos.
-    """
+    """Resuelve rutas enmascaradas por el Document Portal de Flatpak."""
     if "/doc/" in str(p):
         for target in (p, p.parent):
             try:
@@ -263,14 +262,13 @@ class PreferencesDialog(Adw.PreferencesWindow):
             if code == current_lang:
                 current_idx = i
                 break
-
-
         drop_lang.set_selected(current_idx)
         drop_lang.connect("notify::selected", self._on_lang_changed)
 
         row_lang.add_suffix(drop_lang)
         grp_lang.add(row_lang)
         page_general.add(grp_lang)
+
         self.add(page_general)
 
         # PÁGINA 2: AUDIO
@@ -314,6 +312,7 @@ class PreferencesDialog(Adw.PreferencesWindow):
         row_threads.add_suffix(drop_threads)
         grp_perf.add(row_threads)
         page_audio.add(grp_perf)
+
         self.add(page_audio)
 
         # PÁGINA 3: DISCOS
@@ -364,8 +363,6 @@ class PreferencesDialog(Adw.PreferencesWindow):
         page_defaults.add(grp_defaults)
         self.add(page_defaults)
 
-    # --- Manejadores de Preferencias ---
-
     def _update_temp_label(self) -> None:
         p_str = self.settings.get("temp_dir", "")
         default_p = str(Path.home() / ".cache" / "hires-br-studio")
@@ -395,8 +392,8 @@ class PreferencesDialog(Adw.PreferencesWindow):
 
     def _on_pick_temp_folder(self, btn) -> None:
         dialog = Gtk.FileDialog.new()
-        dialog.set_title("Seleccionar carpeta temporal")
-        dialog.set_accept_label("Seleccionar")
+        dialog.set_title(_("Select Temporary Folder"))
+        dialog.set_accept_label(_("Select"))
         dialog.select_folder(self, None, self._on_temp_folder_selected)
 
     def _on_temp_folder_selected(self, dialog, result) -> None:
@@ -455,7 +452,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
 
     __gtype_name__ = "HiresBrStudioWindow"
 
-    # Enlaces a los widgets definidos en window.ui
     main_columns = Gtk.Template.Child()
     col_left = Gtk.Template.Child()
     col_center = Gtk.Template.Child()
@@ -497,27 +493,22 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
-        # Cargar preferencias guardadas al inicio
         user_prefs = load_settings()
 
-        # Limpiar caché residual de sesiones previas
         cache_root = Path.home() / ".cache" / "hires-br-studio"
         if cache_root.is_dir():
             shutil.rmtree(cache_root, ignore_errors=True)
 
-        # Tamaño mínimo permitido y estado inicial del layout
         self.set_size_request(935, 658)
         self._three_columns = False
         self._estimated_mb = 0.0
 
-        # Aplicar hoja de estilos CSS de la aplicación
         provider = Gtk.CssProvider()
         provider.load_from_data(APP_CSS.encode("utf-8"))
         Gtk.StyleContext.add_provider_for_display(
             Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         )
 
-        # Cargar diálogo oficial de atajos de teclado de GNOME
         try:
             builder = Gtk.Builder.new_from_resource(
                 "/io/github/marcopcabrera/HiResBRStudio/shortcuts-dialog.ui"
@@ -527,7 +518,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         except Exception as e:
             print(f"[AVISO] No se pudo cargar shortcuts-dialog.ui: {e}")
 
-        # Registrar acciones de ventana (Acerca de, Preferencias, Atajos)
         action_about = Gio.SimpleAction.new("about", None)
         action_about.connect("activate", self.on_about_action)
         self.add_action(action_about)
@@ -545,13 +535,11 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
             app.set_accels_for_action("win.show-help-overlay", ["<Primary>question"])
             app.set_accels_for_action("win.preferences", ["<Primary>comma"])
 
-        # Controlador de atajos de teclado en fase CAPTURE (intercepta antes que hijos)
         key_controller = Gtk.EventControllerKey.new()
         key_controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         key_controller.connect("key-pressed", self._on_main_window_key_pressed)
         self.add_controller(key_controller)
 
-        # Configuración de lista de pistas y Drag & Drop externo
         self.list_tracks_box.add_css_class("tracks-list")
         self.list_tracks_box.set_selection_mode(Gtk.SelectionMode.NONE)
 
@@ -567,19 +555,16 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         cover_drop.connect("drop", self._on_ext_cover_drop)
         self.frame_cover.add_controller(cover_drop)
 
-        # Clic directo sobre la carátula para seleccionarla
         cover_click = Gtk.GestureClick.new()
         cover_click.connect("released", lambda *_: self.on_pick_cover_clicked(None))
         self.frame_cover.add_controller(cover_click)
         self.frame_cover.set_cursor_from_name("pointer")
 
-        # Ajuste inicial del visor de portada
         self.picture_cover.set_halign(Gtk.Align.FILL)
         self.picture_cover.set_valign(Gtk.Align.FILL)
         self.picture_cover.set_content_fit(Gtk.ContentFit.COVER)
         self.picture_cover.set_can_shrink(True)
 
-        # Variables de estado de proyecto
         self.track_paths: list[Path] = []
         self._undo_tracks: list[Path] = []
         self.cover_path: Path | None = None
@@ -588,47 +573,44 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         self.destination_path: Path | None = None
         self.progress_window: Gtk.Window | None = None
 
-        # Modelos de desplegables
         self.disc_model = Gtk.StringList.new([d["label"] for d in DISC_TYPES])
         self.dropdown_disc_type.set_model(self.disc_model)
 
         self.tv_model = Gtk.StringList.new([
-            "PAL (Europa)",
-            "NTSC (América / Japón)",
+            _("PAL (Europe / 25 fps)"),
+            _("NTSC (Americas / Japan)"),
         ])
         self.dropdown_tv_standard.set_model(self.tv_model)
 
         self.bd_rates_model = Gtk.StringList.new([
             "192 kHz (Studio Master)",
-            "96 kHz (Alta Fidelidad)",
-            "48 kHz (Estándar)",
+            _("96 kHz (High Fidelity)"),
+            _("48 kHz (Standard)"),
         ])
         self.dvd_rates_model = Gtk.StringList.new([
-            "96 kHz (Alta Fidelidad)",
-            "48 kHz (Estándar)",
+            _("96 kHz (High Fidelity)"),
+            _("48 kHz (Standard)"),
         ])
         self.dropdown_sample_rate.set_model(self.bd_rates_model)
 
         self.bd_output_model = Gtk.StringList.new([
-            "Imagen ISO (.iso)",
-            "Carpeta BDMV",
+            _("ISO Image (.iso)"),
+            _("Folder (BDMV / VIDEO_TS)"),
         ])
         self.dvd_output_model = Gtk.StringList.new([
-            "Imagen ISO (.iso)",
-            "Carpeta VIDEO_TS",
+            _("ISO Image (.iso)"),
+            _("Folder (BDMV / VIDEO_TS)"),
         ])
         self.dropdown_output_format.set_model(self.bd_output_model)
 
-        # Aplicar valores predeterminados desde las Preferencias del usuario
         def_disc = user_prefs.get("default_disc_type", 0)
-        initial_disc_idx = 3 if def_disc == 1 else 0  # 0=BD-R 25GB, 3=DVD-5
+        initial_disc_idx = 3 if def_disc == 1 else 0
         self.dropdown_disc_type.set_selected(initial_disc_idx)
         self.dropdown_tv_standard.set_selected(user_prefs.get("default_tv_standard", 0))
         self.dropdown_output_format.set_selected(user_prefs.get("default_output_format", 0))
 
         self.lbl_dest_sub.set_label(_("Not selected"))
 
-        # Conectar señales de controles
         self.btn_add_tracks.connect("clicked", self.on_add_tracks_clicked)
         self.btn_clear_tracks.connect("clicked", self.on_clear_tracks_clicked)
         self.btn_pick_cover.connect("clicked", self.on_pick_cover_clicked)
@@ -641,18 +623,15 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         self.dropdown_sample_rate.connect("notify::selected", lambda *_: self.update_capacity())
         self.dropdown_output_format.connect("notify::selected", self.on_output_format_changed)
 
-        # Breakpoint responsivo: conmuta a 3 columnas en pantallas anchas (>= 1500px)
         bp = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("min-width: 1500px"))
         bp.connect("apply", lambda *_: self._set_three_columns(True))
         bp.connect("unapply", lambda *_: self._set_three_columns(False))
         self.add_breakpoint(bp)
 
-        # Escuchar redimensiones y cambios de maximizado
         self.connect("notify::default-width", lambda *_: GLib.idle_add(self._update_cover_size))
         self.connect("notify::default-height", lambda *_: GLib.idle_add(self._update_cover_size))
         self.connect("notify::maximized", self._on_maximized_changed)
 
-        # Sincronizar UI inicial (dispara configuración de DVD si viene de preferencias)
         self.on_disc_type_changed(self.dropdown_disc_type)
         self.btn_create_disc.set_sensitive(False)
         self.update_tracks_ui()
@@ -660,7 +639,7 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         self.update_capacity()
 
     # =========================================================================
-    # ACCIONES DEL MENÚ (PREFERENCIAS, ACERCA DE, ATAJOS)
+    # ACCIONES DEL MENÚ
     # =========================================================================
 
     def on_about_action(self, action, param) -> None:
@@ -709,12 +688,10 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         about.present(self)
 
     def on_preferences_action(self, action, param) -> None:
-        """Abre la ventana modal de Preferencias."""
         dialog = PreferencesDialog(self)
         dialog.present()
 
     def on_shortcuts_action(self, action, param) -> None:
-        """Abre la ventana oficial de atajos de teclado."""
         builder = Gtk.Builder.new_from_resource(
             "/io/github/marcopcabrera/HiResBRStudio/shortcuts-dialog.ui"
         )
@@ -723,14 +700,10 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         shortcuts_win.present()
 
     # =========================================================================
-    # MOTOR RESPONSIVO, BREAKPOINTS Y PORTADA 16:9
+    # MOTOR RESPONSIVO Y PORTADA
     # =========================================================================
 
     def _on_maximized_changed(self, *args) -> None:
-        """
-        Libera inmediatamente los tamaños mínimos solicitados al maximizar o restaurar,
-        evitando que la columna central ancha bloquee el reajuste y oculte la columna 3.
-        """
         self.col_left.set_size_request(-1, -1)
         self.col_center.set_size_request(-1, -1)
         self.col_right.set_size_request(-1, -1)
@@ -742,13 +715,11 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         GLib.timeout_add(50, self._update_cover_size)
 
     def _set_three_columns(self, enabled: bool) -> None:
-        """Conmuta dinámicamente el layout entre 2 columnas (compacto) y 3 columnas (ancho)."""
         if enabled == self._three_columns:
             return
         self._three_columns = enabled
 
         if enabled:
-            # Mover ajustes a la columna derecha
             if self.section_settings.get_parent() is self.col_center:
                 self.col_center.remove(self.section_settings)
                 self.col_right.append(self.section_settings)
@@ -779,7 +750,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
                 if isinstance(child, Gtk.ScrolledWindow):
                     child.set_vexpand(False)
         else:
-            # Devolver ajustes debajo de la portada (modo 2 columnas)
             if self.section_settings.get_parent() is self.col_right:
                 self.col_right.remove(self.section_settings)
                 self.col_center.append(self.section_settings)
@@ -818,10 +788,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         GLib.idle_add(self._update_cover_size)
 
     def _update_cover_size(self) -> bool:
-        """
-        Calcula las proporciones 16:9 estrictas para la portada central (Regla de Oro:
-        nunca se recorta) y alinea el fondo de las columnas laterales a su misma altura.
-        """
         w = self.get_width() or self.get_default_width()
         h = self.get_height() or self.get_default_height()
 
@@ -829,11 +795,10 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
             w_total = max(800, w - 64)
             h_avail = max(320, h - 160)
 
-            min_side_w = 320  # Ancho mínimo protegido para que no se corten los textos
+            min_side_w = 320
             max_center_w = w_total - (min_side_w * 2)
             max_cover_h = h_avail - 52
 
-            # Comprobar si la altura disponible permite 16:9 completo sin encoger lados
             w_from_h = int(max_cover_h * 16 / 9)
             h_from_w = int(max_center_w * 9 / 16)
 
@@ -874,11 +839,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         return False
 
     def _update_picture_content_fit(self) -> None:
-        """
-        Detección inteligente de proporción:
-        - Carátulas cuadradas (1:1 de álbum): CONTAIN (centrada con bandas negras).
-        - Carátulas panorámicas (16:9): COVER (de borde a borde sin márgenes extra).
-        """
         if not self.cover_path or not Path(self.cover_path).is_file():
             self.picture_cover.set_content_fit(Gtk.ContentFit.CONTAIN)
             return
@@ -895,7 +855,7 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
             self.picture_cover.set_content_fit(Gtk.ContentFit.COVER)
 
     # =========================================================================
-    # GESTIÓN DE RUTAS, ESTADO Y CARÁTULA
+    # GESTIÓN DE RUTAS Y ETIQUETA INTELIGENTE DEL DISCO
     # =========================================================================
 
     def _resolve_portal_path(self, path: Path) -> Path:
@@ -926,6 +886,84 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         else:
             self.lbl_cover_spec.set_label(_("Recommended 1920×1080 px (16:9)"))
 
+    def _get_disc_volume_label(self) -> str:
+        """
+        Genera una etiqueta de volumen inteligente con jerarquía audiófila:
+        1. Mismo artista y mismo álbum: 'Artista - Álbum'
+        2. Mismo artista y varios álbumes: 'Artista - Mix'
+        3. Varios artistas: Nombre de carpeta o 'Various Artists - Mix'
+        """
+        import unicodedata
+
+        # Si el usuario escribió un nombre propio en "Examinar..."
+        if self._custom_stem:
+            title = self._custom_stem
+        elif self.track_paths:
+            try:
+                first_info = probe_audio(self.track_paths[0])
+
+                distinct_albums = set()
+                distinct_artists = set()
+                primary_artist = ""
+
+                # Analizar todas las pistas de la lista
+                for p in self.track_paths:
+                    try:
+                        inf = probe_audio(p)
+                        if inf.album:
+                            distinct_albums.add(inf.album.strip().lower())
+                        if inf.artist:
+                            clean_art = inf.artist.strip()
+                            distinct_artists.add(clean_art.lower())
+                            if not primary_artist:
+                                primary_artist = clean_art
+                    except Exception:
+                        pass
+
+                # CASO 1: Varios artistas distintos (Compilación)
+                if len(distinct_artists) > 1:
+                    parent_name = self.track_paths[0].parent.name
+                    generic_dirs = {"music", "música", "descargas", "downloads", "desktop", "escritorio", "home"}
+                    if parent_name.lower() not in generic_dirs:
+                        title = parent_name
+                    else:
+                        title = "Various Artists - Mix"
+
+                # CASO 2: Mismo artista, pero canciones de distintos álbumes
+                elif len(distinct_albums) > 1:
+                    artist = primary_artist or "Artist"
+                    title = f"{artist} - Mix"
+
+                # CASO 3: Mismo artista y mismo álbum (Álbum oficial de estudio)
+                else:
+                    if first_info.album:
+                        title = f"{first_info.artist} - {first_info.album}" if first_info.artist else first_info.album
+                    else:
+                        title = self.track_paths[0].parent.name
+
+            except Exception:
+                title = self.track_paths[0].parent.name
+        else:
+            disc = self._get_current_disc_info()
+            return "DVD_AUDIO" if disc["is_dvd"] else "BLURAY_AUDIO"
+
+        if not title:
+            disc = self._get_current_disc_info()
+            return "DVD_AUDIO" if disc["is_dvd"] else "BLURAY_AUDIO"
+
+        # 3. Limpieza universal para compatibilidad con cualquier reproductor físico
+        nfkd = unicodedata.normalize('NFKD', title)
+        ascii_text = nfkd.encode('ASCII', 'ignore').decode('ASCII')
+
+        # Reemplazar " - " o espacios por un solo guion bajo limpio (evita los tres guiones bajos "___")
+        import re
+        clean = ascii_text.replace(" - ", "_").replace("-", "_")
+        clean = re.sub(r'[^A-Za-z0-9_]+', '_', clean)
+        clean = re.sub(r'_+', '_', clean).strip('_')
+
+        # Máximo 30 caracteres oficiales UDF/ISO
+        return clean[:30] if clean else "HIRES_AUDIO"
+
     def _update_auto_destination(self) -> None:
         if self._custom_dir is not None or self._custom_stem is not None:
             base_dir = self._custom_dir if self._custom_dir else Path.home()
@@ -943,11 +981,13 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         is_dvd = disc["is_dvd"]
         is_iso = (self.dropdown_output_format.get_selected() == 0)
 
+        vol_name = self._get_disc_volume_label()
+
         if self._custom_stem:
             name = f"{self._custom_stem}.iso" if is_iso else self._custom_stem
         else:
             if is_iso:
-                name = "dvd_audio.iso" if is_dvd else "bluray_audio.iso"
+                name = f"{vol_name}.iso"
             else:
                 name = "DVD_DISC" if is_dvd else "BD_DISC"
 
@@ -1067,11 +1107,11 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
 
     def on_add_tracks_clicked(self, button) -> None:
         dialog = Gtk.FileDialog.new()
-        dialog.set_title("Seleccionar pistas de audio Hi-Res")
-        dialog.set_accept_label("Añadir")
+        dialog.set_title(_("Select Hi-Res Audio Tracks"))
+        dialog.set_accept_label(_("Add"))
 
         filter_audio = Gtk.FileFilter()
-        filter_audio.set_name("Audio Hi-Res (FLAC, WAV, ALAC, DSD)")
+        filter_audio.set_name(_("Hi-Res Audio (FLAC, WAV, ALAC, DSD)"))
         for ext in AUDIO_EXTS:
             filter_audio.add_pattern(f"*{ext}")
 
@@ -1119,7 +1159,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         self.update_capacity()
 
     def update_tracks_ui(self) -> None:
-        """Reconstruye la lista de pistas con subtítulos equilibrados de 2 líneas."""
         self.btn_clear_tracks.set_visible(len(self.track_paths) > 0)
 
         while True:
@@ -1142,7 +1181,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
                 rate_khz = f"{info.sample_rate / 1000:g} kHz"
                 fmt_name = track.suffix.lstrip(".").upper() or info.codec_name.upper()
 
-                # Línea 1: Información artística y tiempo
                 meta_parts = []
                 if info.artist and info.album:
                     meta_parts.append(f"{info.artist} - {info.album}")
@@ -1151,7 +1189,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
                 meta_parts.append(f"{mins:02d}:{secs:02d}")
                 music_line = " • ".join(meta_parts)
 
-                # Línea 2: Información técnica audiófila
                 if info.bits_per_sample and info.bits_per_sample < 24:
                     tech_line = f"{fmt_name} • {rate_khz} / {info.bits_per_sample}-bit ➔ 24-bit"
                 elif info.bits_per_sample:
@@ -1255,11 +1292,11 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
 
     def on_pick_cover_clicked(self, button) -> None:
         dialog = Gtk.FileDialog.new()
-        dialog.set_title("Seleccionar Imagen de Portada")
-        dialog.set_accept_label("Seleccionar")
+        dialog.set_title(_("Select Cover Image"))
+        dialog.set_accept_label(_("Select"))
 
         filter_img = Gtk.FileFilter()
-        filter_img.set_name("Imágenes (PNG, JPG, WEBP)")
+        filter_img.set_name(_("Images (PNG, JPG, WEBP)"))
         for ext in IMAGE_EXTS:
             filter_img.add_pattern(f"*{ext}")
 
@@ -1290,15 +1327,15 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         is_iso = (self.dropdown_output_format.get_selected() == 0)
 
         if is_iso:
-            dialog.set_title("Guardar imagen ISO")
-            dialog.set_accept_label("Guardar")
+            dialog.set_title(_("Save ISO Image"))
+            dialog.set_accept_label(_("Save"))
             disc = self._get_current_disc_info()
             default_name = "dvd_audio.iso" if disc["is_dvd"] else "bluray_audio.iso"
             initial_name = self.destination_path.name if self.destination_path else default_name
             dialog.set_initial_name(initial_name)
 
             filter_iso = Gtk.FileFilter()
-            filter_iso.set_name("Imagen de disco ISO (*.iso)")
+            filter_iso.set_name(_("ISO Disc Image (*.iso)"))
             filter_iso.add_pattern("*.iso")
             filters = Gio.ListStore.new(Gtk.FileFilter)
             filters.append(filter_iso)
@@ -1306,8 +1343,8 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
 
             dialog.save(self, None, self.on_destination_selected_finish)
         else:
-            dialog.set_title("Seleccionar carpeta de destino")
-            dialog.set_accept_label("Seleccionar carpeta")
+            dialog.set_title(_("Select Destination Folder"))
+            dialog.set_accept_label(_("Select Folder"))
             dialog.select_folder(self, None, self.on_folder_selected_finish)
 
     def on_destination_selected_finish(self, dialog, result) -> None:
@@ -1336,7 +1373,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
                 print(f"[ERROR]: {e.message}")
 
     def update_capacity(self) -> None:
-        """Calcula el espacio estimado en MB según el formato de disco y frecuencia."""
         disc = self._get_current_disc_info()
         is_dvd = disc["is_dvd"]
         total_cap_mb = disc["cap_mb"]
@@ -1396,37 +1432,36 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         self._validate_state(is_overflow=is_overflow)
 
     # =========================================================================
-    # VALIDACIONES PREVIAS Y AUTORÍA EN SEGUNDO PLANO
+    # VALIDACIONES PREVIAS Y AUTORÍA
     # =========================================================================
 
     def _check_required_tools(self, is_dvd: bool, is_iso: bool) -> list[str]:
-        """Verifica que los binarios necesarios estén accesibles (en sandbox o host)."""
         missing = []
         if not has_tool("ffmpeg"):
-            missing.append("FFmpeg (codificación de audio y vídeo)")
+            missing.append(_("FFmpeg (audio and video encoding)"))
         if not has_tool("ffprobe"):
-            missing.append("FFprobe (análisis de metadatos de audio)")
+            missing.append(_("FFprobe (audio metadata analysis)"))
 
         if is_dvd:
             if not has_tool("dvdauthor"):
-                missing.append("dvdauthor (autoría de estructura DVD-Video)")
+                missing.append(_("dvdauthor (DVD-Video authoring)"))
         else:
             has_tsmuxer = has_tool("tsmuxer") or (Path.home() / ".local" / "bin" / "tsmuxer").is_file()
             if not has_tsmuxer:
-                missing.append("tsMuxeR (multiplexado de estructura Blu-ray BDMV)")
+                missing.append(_("tsMuxeR (Blu-ray BDMV muxing)"))
 
         if is_iso:
             if not (has_tool("mkisofs") or has_tool("genisoimage")):
-                missing.append("mkisofs o genisoimage (empaquetado de imagen ISO UDF)")
+                missing.append(_("mkisofs or genisoimage (ISO disc image creation)"))
 
         return missing
 
     def _show_missing_tools_dialog(self, missing_list: list[str]) -> None:
         items_str = "\n• " + "\n• ".join(missing_list)
         msg = (
-            f"Para crear este disco se necesitan las siguientes herramientas en el sistema:\n"
+            f"{_('The following tools are required on your system to create this disc:')}\n"
             f"{items_str}\n\n"
-            f"Instálalas a través de tu gestor de paquetes o colócalas en ~/.local/bin/"
+            f"{_('Please install them via your package manager or place them in ~/.local/bin/')}"
         )
         dialog = Adw.MessageDialog.new(self, _("Required tools not found"), msg)
         dialog.add_response("close", _("Understood"))
@@ -1435,7 +1470,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         dialog.present()
 
     def _check_disk_space(self, is_iso: bool) -> tuple[bool, str]:
-        """Comprueba si hay suficiente espacio libre en la unidad temporal y de destino."""
         prefs = load_settings()
         custom_temp = prefs.get("temp_dir")
 
@@ -1469,25 +1503,25 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
             total_needed_mb = temp_needed_mb + iso_needed_mb
             if dest_free_mb < total_needed_mb:
                 msg = (
-                    f"No hay suficiente espacio libre en el disco:\n\n"
-                    f"• Espacio necesario aproximado: {to_gb(total_needed_mb)}\n"
-                    f"• Espacio disponible actual: {to_gb(dest_free_mb)}\n\n"
-                    f"Libera espacio en la unidad o selecciona otra carpeta temporal/destino."
+                    f"{_('Insufficient free disk space:')}\n\n"
+                    f"• {_('Approximate space required:')} {to_gb(total_needed_mb)}\n"
+                    f"• {_('Currently available space:')} {to_gb(dest_free_mb)}\n\n"
+                    f"{_('Please free up disk space or choose another destination folder.')}"
                 )
                 return False, msg
         else:
             if temp_free_mb < temp_needed_mb:
                 msg = (
-                    f"Espacio insuficiente en la carpeta temporal ({self._format_display_path(temp_dir)}):\n\n"
-                    f"• Necesario para procesamiento: {to_gb(temp_needed_mb)}\n"
-                    f"• Disponible en esa unidad: {to_gb(temp_free_mb)}"
+                    f"{_('Insufficient space in temporary folder')} ({self._format_display_path(temp_dir)}):\n\n"
+                    f"• {_('Required for processing:')} {to_gb(temp_needed_mb)}\n"
+                    f"• {_('Available on that drive:')} {to_gb(temp_free_mb)}"
                 )
                 return False, msg
             if is_iso and dest_free_mb < iso_needed_mb:
                 msg = (
-                    f"Espacio insuficiente en la carpeta de destino ({self._format_display_path(dest_parent)}):\n\n"
-                    f"• Necesario para la imagen ISO: {to_gb(iso_needed_mb)}\n"
-                    f"• Disponible en esa unidad: {to_gb(dest_free_mb)}"
+                    f"{_('Insufficient space in destination folder')} ({self._format_display_path(dest_parent)}):\n\n"
+                    f"• {_('Required for ISO image:')} {to_gb(iso_needed_mb)}\n"
+                    f"• {_('Available on that drive:')} {to_gb(dest_free_mb)}"
                 )
                 return False, msg
 
@@ -1504,13 +1538,11 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         is_iso = (self.dropdown_output_format.get_selected() == 0)
         tv_standard = "pal" if self.dropdown_tv_standard.get_selected() == 0 else "ntsc"
 
-        # 1. Comprobar herramientas externas
         missing_tools = self._check_required_tools(is_dvd, is_iso)
         if missing_tools:
             self._show_missing_tools_dialog(missing_tools)
             return
 
-        # 2. Comprobar espacio en disco disponible
         space_ok, space_error_msg = self._check_disk_space(is_iso)
         if not space_ok:
             dialog_space = Adw.MessageDialog.new(
@@ -1524,14 +1556,13 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
 
         if is_dvd:
             rate = 48000 if sr_idx == 1 else 96000
-            disc_label = "DVD-Video 24-bit"
+            disc_label = _("Audio DVD 24-bit")
         else:
             rate = 192000 if sr_idx == 0 else (96000 if sr_idx == 1 else 48000)
-            disc_label = "Blu-ray Audio 24-bit"
+            disc_label = _("Blu-ray Audio 24-bit")
 
         loudnorm = self.switch_loudnorm.get_active()
 
-        # 3. Confirmación si el destino ya existe
         if self.destination_path.exists():
             dialog_exist = Adw.MessageDialog.new(
                 self,
@@ -1562,8 +1593,11 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         reset_cancel_state()
         self.btn_create_disc.set_sensitive(False)
 
+        # Título formateado gramaticalmente según cada idioma (ej: "Creando Audio DVD 24-bit" / "Audio DVD 24-bit を作成中")
+        disc_title = _("Creating {}").format(disc_label)
+
         self.progress_window = Gtk.Window(
-            title=f"Creando {disc_label}",
+            title=disc_title,
             transient_for=self,
             modal=True,
             resizable=False,
@@ -1591,14 +1625,14 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
 
         # Vista de progreso
         box_progress = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
-        lbl_p_title = Gtk.Label(label=f"Creando {disc_label}")
+        lbl_p_title = Gtk.Label(label=disc_title)
         lbl_p_title.add_css_class("title-3")
         lbl_p_title.set_xalign(0.5)
 
         self.modal_progress = Gtk.ProgressBar()
         self.modal_progress.set_pulse_step(0.02)
 
-        self.lbl_modal_status = Gtk.Label(label="Iniciando preparación del máster...")
+        self.lbl_modal_status = Gtk.Label(label=_("Starting master preparation…"))
         self.lbl_modal_status.add_css_class("caption")
         self.lbl_modal_status.add_css_class("dim-label")
         self.lbl_modal_status.set_xalign(0.5)
@@ -1616,12 +1650,12 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
 
         # Vista de confirmación de cancelación
         box_confirm = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        lbl_c_title = Gtk.Label(label="¿Detener la creación del disco?")
+        lbl_c_title = Gtk.Label(label=_("Stop disc creation?"))
         lbl_c_title.add_css_class("title-3")
         lbl_c_title.set_xalign(0.5)
 
         lbl_c_sub = Gtk.Label(
-            label="Si cancelas ahora, se perderá el progreso y se limpiarán los archivos temporales."
+            label=_("If you cancel now, progress will be lost and temporary files will be cleaned up.")
         )
         lbl_c_sub.add_css_class("caption")
         lbl_c_sub.add_css_class("dim-label")
@@ -1631,11 +1665,11 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         box_confirm_btns = Gtk.Box(
             orientation=Gtk.Orientation.HORIZONTAL, spacing=10, halign=Gtk.Align.CENTER
         )
-        btn_resume = Gtk.Button(label="Seguir procesando")
+        btn_resume = Gtk.Button(label=_("Continue Processing"))
         btn_resume.add_css_class("suggested-action")
         btn_resume.connect("clicked", lambda *_: self.modal_stack.set_visible_child_name("progress"))
 
-        btn_confirm_cancel = Gtk.Button(label="Sí, cancelar")
+        btn_confirm_cancel = Gtk.Button(label=_("Yes, Cancel"))
         btn_confirm_cancel.add_css_class("destructive-action")
         btn_confirm_cancel.connect("clicked", self._on_confirm_abort)
 
@@ -1698,7 +1732,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         tmp_dir_ctx = None
         work_dir = None
 
-        # Leer ajustes vigentes de Preferencias
         prefs = load_settings()
         lufs_map = {0: -23.0, 1: -18.0, 2: -14.0}
         target_lufs = lufs_map.get(prefs.get("target_lufs", 0), -23.0)
@@ -1761,6 +1794,54 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
                 except Exception:
                     pass
 
+    def _get_fallback_app_icon(self, work_dir: Path) -> Path | None:
+        """
+        Crea un lienzo 1080p (1920x1080) negro puro con el logo centrado a 400px
+        con máxima nitidez para que la TV no lo estire a toda la pantalla.
+        """
+        candidate_paths = [
+            Path("/app/share/icons/hicolor/scalable/apps/io.github.marcopcabrera.HiResBRStudio.svg"),
+            Path(sys.prefix) / "share" / "icons" / "hicolor" / "scalable" / "apps" / "io.github.marcopcabrera.HiResBRStudio.svg",
+            Path(__file__).resolve().parent.parent / "data" / "icons" / "hicolor" / "scalable" / "apps" / "io.github.marcopcabrera.HiResBRStudio.svg",
+            Path("data/icons/hicolor/scalable/apps/io.github.marcopcabrera.HiResBRStudio.svg"),
+        ]
+
+        icon_svg = next((p for p in candidate_paths if p.is_file()), None)
+        if not icon_svg:
+            return None
+
+        try:
+            out_png = work_dir / "default_app_cover.png"
+
+            # 1. Crear un lienzo Full HD (1920x1080) de negro puro
+            canvas = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, False, 8, 1920, 1080)
+            canvas.fill(0x00000000)
+
+            # 2. TAMAÑO DEL LOGO: 400x400 píxeles nítidos
+            logo_size = 400
+            logo_pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(icon_svg), logo_size, logo_size, True)
+
+            # 3. Centrar el logo en el lienzo
+            x_pos = (1920 - logo_pixbuf.get_width()) // 2
+            y_pos = (1080 - logo_pixbuf.get_height()) // 2
+
+            # 4. Estampar el logo sobre el fondo negro conservando transparencias
+            logo_pixbuf.composite(
+                canvas,
+                x_pos, y_pos,
+                logo_pixbuf.get_width(), logo_pixbuf.get_height(),
+                x_pos, y_pos,
+                1.0, 1.0,
+                GdkPixbuf.InterpType.BILINEAR,
+                255,
+            )
+
+            canvas.savev(str(out_png), "png", [], [])
+            return out_png if out_png.is_file() else None
+        except Exception as e:
+            print(f"[AVISO] No se pudo renderizar el logo por defecto: {e}")
+            return None
+
     def _execute_build(
         self,
         work_dir: Path,
@@ -1773,9 +1854,14 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         threads: int = 0,
         keep_temp: bool = False,
     ) -> None:
+        """
+        Ejecuta el pipeline de autoría de audio 24-bit en segundo plano,
+        empaquetando la estructura de carpetas y generando la imagen ISO final.
+        """
         def report(frac: float, text: str) -> None:
             GLib.idle_add(self._set_stage_progress, frac, text)
 
+        # 1. Copiar carátula si existe, o usar el logo oficial como portada de respaldo
         final_cover_path = None
         if self.cover_path:
             resolved_cover = self._resolve_portal_path(self.cover_path)
@@ -1783,45 +1869,63 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
                 local_cover = work_dir / f"cover_source{resolved_cover.suffix}"
                 shutil.copy2(resolved_cover, local_cover)
                 final_cover_path = local_cover
+        else:
+            final_cover_path = self._get_fallback_app_icon(work_dir)
 
-        GLib.idle_add(self._set_stage_progress, 0.0, "Iniciando codificación de pistas...")
+        GLib.idle_add(self._set_stage_progress, 0.0, _("Starting track encoding…"))
+
+        disc_vol_label = self._get_disc_volume_label()
 
         if is_dvd:
             res = build_dvd_24bit_disc(
-                self.track_paths, work_dir, sample_rate=rate,
-                tv_standard=tv_standard, cover_image=final_cover_path,
-                loudnorm=loudnorm, target_lufs=target_lufs,
-                threads=threads, keep_temp=keep_temp, progress_cb=report,
+                self.track_paths,
+                work_dir,
+                sample_rate=rate,
+                tv_standard=tv_standard,
+                cover_image=final_cover_path,
+                loudnorm=loudnorm,
+                target_lufs=target_lufs,
+                threads=threads,
+                keep_temp=keep_temp,
+                progress_cb=report,
             )
             if is_iso:
-                GLib.idle_add(self._set_stage_progress, 0.85, "Empaquetando imagen ISO DVD...")
-                build_dvd_iso(res.disc_root, self.destination_path, "HIRES_DVD")
+                GLib.idle_add(self._set_stage_progress, 0.85, _("Packaging ISO image…"))
+                build_dvd_iso(res.disc_root, self.destination_path, disc_vol_label)
         else:
             res = build_bluray_24bit_disc(
-                self.track_paths, work_dir, sample_rate=rate,
-                cover_image=final_cover_path, loudnorm=loudnorm,
-                target_lufs=target_lufs, threads=threads,
-                keep_temp=keep_temp, progress_cb=report,
+                self.track_paths,
+                work_dir,
+                sample_rate=rate,
+                cover_image=final_cover_path,
+                loudnorm=loudnorm,
+                target_lufs=target_lufs,
+                threads=threads,
+                keep_temp=keep_temp,
+                progress_cb=report,
             )
             if is_iso:
-                GLib.idle_add(self._set_stage_progress, 0.85, "Empaquetando ISO Blu-ray UDF 2.50...")
-                build_bluray_iso(res.disc_root, self.destination_path, "HIRES_BD")
+                GLib.idle_add(self._set_stage_progress, 0.85, _("Packaging ISO image…"))
+                build_bluray_iso(res.disc_root, self.destination_path, disc_vol_label)
 
-        GLib.idle_add(self._set_stage_progress, 1.0, "¡Finalizado!")
+        GLib.idle_add(self._set_stage_progress, 1.0, _("Finished!"))
 
     def on_process_finished(self, final_path: Path, is_iso: bool, notify: bool = True) -> None:
         self._close_progress_dialog()
         self.update_capacity()
-        msg = f"ISO creada: {final_path.name}" if is_iso else f"Estructura lista en: {final_path.name}"
+        msg = (
+            _("ISO created: {}").format(final_path.name)
+            if is_iso
+            else _("Structure ready in: {}").format(final_path.name)
+        )
         self.show_toast(msg)
 
-        # Enviar notificación nativa al escritorio si está habilitada en Preferencias
         if notify:
             app = self.get_application()
             if app:
                 try:
                     notif = Gio.Notification.new("Hi-Res BR Studio")
-                    notif.set_body(f"¡Disco finalizado con éxito!\n{final_path.name}")
+                    notif.set_body(f"{_('Disc created successfully!')}\n{final_path.name}")
                     notif.set_icon(Gio.ThemedIcon.new("io.github.marcopcabrera.HiResBRStudio"))
                     app.send_notification("disc-created", notif)
                 except Exception:
@@ -1837,7 +1941,7 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
         reset_cancel_state()
         self._close_progress_dialog()
         self.update_capacity()
-        self.show_toast(f"Error: {err_msg}")
+        self.show_toast(f"{_('Error:')} {err_msg}")
         print(f"[ERROR]: {err_msg}")
 
     # =========================================================================
@@ -1847,7 +1951,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
     def _on_main_window_key_pressed(self, controller, keyval, keycode, state) -> bool:
         ctrl = bool(state & Gdk.ModifierType.CONTROL_MASK)
 
-        # F1 directo: abrir ventana de Atajos
         if keyval == Gdk.KEY_F1:
             self.on_shortcuts_action(None, None)
             return True
@@ -1883,7 +1986,6 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
             self.on_preferences_action(None, None)
             return True
 
-        # Incluye apostrophe y questiondown para soporte nativo en teclados en español
         elif lower_key in (
             Gdk.KEY_question,
             Gdk.KEY_apostrophe,
