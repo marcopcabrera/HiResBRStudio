@@ -53,7 +53,7 @@ Alternatively, open the project directory in **GNOME Builder** and click **Run**
 ## Credits & Translations
 
 - **Project Direction, Core Engine, UX/UI & Integration:** Marco P. Cabrera
-- **Portuguese (Portugal):** Susana Leão
+- **Portuguese (Portugal & pt_BR):** Susana Leão
 - **Additional Languages (`ca`, `de`, `eu`, `fr`, `gl`, `it`, `ja`, `ru`, `zh_CN`):** Gemini AI
 - **Technical Assistance:** Gemini (AI Code Engine)
 
