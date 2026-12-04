@@ -162,7 +162,27 @@ window:backdrop button.suggested-action,
 window:backdrop button.destructive-action,
 window:backdrop button.flat {
     opacity: 0.65;
+
 }
+
+/* INTERRUPTORES (GtkSwitch / AdwSwitch) EN ORO ÁMBAR */
+switch:checked,
+switch:checked:hover,
+switch:checked:focus {
+    background-color: #d49a3a !important;
+    border-color: #d49a3a !important;
+}
+
+switch:checked slider {
+    background-color: #ffffff !important;
+}
+
+/* Para compatibilidad total con Libadwaita */
+switch {
+    --accent-bg-color: #d49a3a;
+    --accent-color: #d49a3a;
+}
+
 """
 
 
