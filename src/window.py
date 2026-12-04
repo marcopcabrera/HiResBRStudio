@@ -72,27 +72,74 @@ APP_LANGUAGES = [
 
 # Hoja de estilos CSS personalizada de la aplicación
 APP_CSS = """
+/* =====================================================================
+   ESTILO AUDIÓFILO MASTER GOLD / ÁMBAR PREMIUM
+   ===================================================================== */
+
+/* Tarjeta de portada en negro cine */
 .cover-card {
     background-color: #000000;
 }
+
 .rounded-scroll {
     border-radius: 12px;
 }
+
 .tracks-list > row + row {
-    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 .tracks-list > row.drop-hover {
-    background-color: rgba(53, 132, 228, 0.20);
+    background-color: rgba(212, 154, 58, 0.20);
 }
+
 .drop-target-active {
-    outline: 2px dashed #3584e4;
+    outline: 2px dashed #d49a3a;
     outline-offset: -2px;
 }
+
 .modal-dialog-box {
     background-color: @window_bg_color;
     border-radius: 16px;
     padding: 24px;
 }
+
+/* BOTONES EN ORO ÁMBAR PLANO CON TEXTO CAFÉ/CARBÓN OSCURO CÁLIDO */
+button.suggested-action {
+    background-color: #d49a3a;
+    color: #12100e;            /* <-- Carbón cálido en lugar de negro duro */
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    transition: background-color 150ms ease-in-out;
+}
+
+button.suggested-action:hover {
+    background-color: #e2a845;
+    color: #000000;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+button.suggested-action:active {
+    background-color: #be862c;
+    color: #000000;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+/* BARRA DE PROGRESO DE ESPACIO EN ORO AUDIÓFILO */
+progressbar > trough > progress,
+progressbar progress {
+    background-color: #d49a3a;
+    border-radius: 6px;
+}
+
+/* BORDES INFERIORES ADJUNTOS */
 list.attached-top,
 list.attached-top row,
 .attached-top.boxed-list,
@@ -101,6 +148,7 @@ list.attached-top row,
     border-bottom-right-radius: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 .attached-bottom,
 .attached-bottom.card,
 aspectframe.attached-bottom {
@@ -109,6 +157,7 @@ aspectframe.attached-bottom {
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
 }
+
 window:backdrop button.suggested-action,
 window:backdrop button.destructive-action,
 window:backdrop button.flat {
@@ -1184,14 +1233,15 @@ class HiresBrStudioWindow(Adw.ApplicationWindow):
                 meta_parts.append(f"{mins:02d}:{secs:02d}")
                 music_line = " • ".join(meta_parts)
 
+                # Línea 2: Información técnica audiófila en dorado premium
                 if info.bits_per_sample and info.bits_per_sample < 24:
-                    tech_line = f"{fmt_name} • {rate_khz} / {info.bits_per_sample}-bit ➔ 24-bit"
+                    tech_line = f"{fmt_name} • <span foreground='#e5a83b'><b>{rate_khz} / {info.bits_per_sample}-bit ➔ 24-bit</b></span>"
                 elif info.bits_per_sample:
-                    tech_line = f"{fmt_name} • {rate_khz} / {info.bits_per_sample}-bit"
+                    tech_line = f"{fmt_name} • <span foreground='#e5a83b'><b>{rate_khz} / {info.bits_per_sample}-bit</b></span>"
                 else:
-                    tech_line = f"{fmt_name} • {rate_khz}"
+                    tech_line = f"{fmt_name} • <span foreground='#e5a83b'><b>{rate_khz}</b></span>"
 
-                sub_str = f"{GLib.markup_escape_text(music_line)}\n{GLib.markup_escape_text(tech_line)}"
+                sub_str = f"{GLib.markup_escape_text(music_line)}\n{tech_line}"
             except Exception:
                 sub_str = GLib.markup_escape_text(track.suffix.lstrip(".").upper())
 
