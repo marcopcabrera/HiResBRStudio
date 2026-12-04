@@ -7,6 +7,11 @@ desktop_file = i18n.merge_file(
   install_dir: get_option('datadir') / 'applications'
 )
 
+install_data(
+  'screenshots/main-window.png',
+  install_dir: get_option('datadir') / 'io.github.marcopcabrera.HiResBRStudio' / 'screenshots'
+)
+
 desktop_utils = find_program('desktop-file-validate', required: false)
 if desktop_utils.found()
   test('Validate desktop file', desktop_utils, args: [desktop_file])
